@@ -1,60 +1,107 @@
 # UCL Match Intelligence 2026
 
-**A data-driven UEFA Champions League research and analytics project.**
+<p align="center">
+  <img src="assets/washiul-istiak-hisham.jpg" alt="Washiul Istiak Hisham" width="160" />
+</p>
 
-UCL Match Intelligence 2026 combines historical match data, team performance,
-machine learning, player analytics, stadium information and historical weather
-analysis to explore UEFA Champions League football.
+<h1 align="center">UCL Match Intelligence 2026</h1>
 
-## Project Scope
+<p align="center">
+  <strong>A data-driven UEFA Champions League research and analytics project.</strong><br />
+  Historical Match Intelligence · Machine Learning · Team Analytics · Player Analytics
+</p>
 
-- Historical UCL match analysis: 2010/11–2025/26
-- Separate provisional data layer: 2026/27
-- Match outcome and goal prediction
-- Team form and performance analytics
-- Supplementary player event analysis
-- Stadium and historical weather enrichment
-- Research documentation and reproducibility audits
-- Planned Streamlit-based live football intelligence dashboard
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" alt="Python" />
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-red?logo=streamlit" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/scikit--learn-Machine%20Learning-orange?logo=scikitlearn" alt="scikit-learn" />
+</p>
 
-## Current Dataset
+## Author
 
-| Component | Coverage |
+**Washiul Istiak Hisham**  
+Department of Electrical and Electronic Engineering (EEE)  
+Bangladesh University of Engineering and Technology (BUET)
+
+- GitHub: [@wihisham](https://github.com/wihisham)
+- Email: [wihisham2005@gmail.com](mailto:wihisham2005@gmail.com)
+
+---
+
+## Overview
+
+UCL Match Intelligence 2026 is a football data research project focused on the UEFA Champions League. It brings together historical match results, team performance features, machine-learning models, supplementary player event data, stadium metadata and historical weather estimates.
+
+The project aims to build a reproducible analytical foundation for understanding matches, evaluating predictive models and exploring competition trends across different tournament formats.
+
+## Project at a Glance
+
+| Component | Current coverage |
 |---|---:|
-| Canonical historical matches | 2,122 |
-| Completed seasons | 2010/11–2025/26 |
-| Weather-enriched matches | 428 |
-| Verified stadiums in weather subset | 49 |
-| StatsBomb UCL finals | 9 |
+| Canonical historical matches | **2,122** |
+| Completed seasons | **2010/11–2025/26** |
+| Weather-enriched matches | **428** |
+| Stadiums in weather subset | **49** |
+| StatsBomb UCL finals for player analysis | **9** |
 
-Coverage differs by data source. These figures do not imply complete player,
-stadium or weather coverage for every historical match.
+Coverage varies by source. These figures do not imply complete player, stadium or weather information for every match.
 
-## Machine Learning
+## Research Modules
 
-The current evaluated models include:
+- **Match Intelligence:** Historical results, score patterns and competition trends.
+- **Team Analytics:** Pre-match rolling form and team-level performance features.
+- **Match Prediction:** Outcome probabilities and expected-goal estimates from evaluated machine-learning models.
+- **Player Analytics:** Supplementary event-based analysis from available StatsBomb UCL finals.
+- **Stadium and Weather:** Venue metadata and ERA5 historical weather enrichment.
+- **Data Explorer:** Curated datasets, documentation and reproducibility checks.
 
-- Match result: Logistic Regression
-- Home goals: Poisson Regression
-- Away goals: Poisson Regression
-- Total goals: Dummy Mean baseline
+## Machine-Learning Evaluation
 
-The chronological test set contains 383 matches. The final evaluation
-is documented in `06_Model_Evaluation/`.
+| Prediction task | Selected model |
+|---|---|
+| Match result | Logistic Regression (C=10) |
+| Home goals | Poisson Regression |
+| Away goals | Poisson Regression |
+| Total goals | Dummy Mean baseline |
 
-The test set was reserved for final evaluation and was not used for model tuning.
-Reported results should be interpreted alongside the documented class imbalance,
-competition-format changes and coverage limitations.
+The final chronological test set contains **383 matches**.
+
+| Metric | Test result |
+|---|---:|
+| Match-result accuracy | **0.5457** |
+| Match-result macro F1 | **0.4138** |
+| Match-result log loss | **0.9839** |
+| Home-goals MAE | **1.2105** |
+| Away-goals MAE | **1.0334** |
+| Total-goals MAE | **1.5417** |
+
+These are historical evaluation results, not guarantees of future-match accuracy. Draw prediction remains a notable weakness, and the test set is concentrated in the newer league-phase format. Full metrics and limitations are documented in `06_Model_Evaluation/FINAL_MODEL_EVALUATION_AND_LIMITATIONS.md`.
 
 ## Data and Methodology
 
-- Only pre-match information is eligible for predictive features.
-- Same-date fixtures are handled without allowing future matches into historical form.
-- Regulation-time scores are kept distinct from extra-time and penalty scores.
+- Predictive features are restricted to information available before kickoff.
+- Historical team-form features use prior matches only; same-date fixtures are handled together.
+- Regulation-time scores are kept distinct from extra-time and penalty-shootout outcomes.
 - Missing data is not fabricated.
-- Historical weather observations are descriptive and are not treated as
-  guaranteed pre-kickoff predictive information.
-- The 2026/27 provisional layer is kept separate from completed-season training data.
+- The 2026/27 provisional data layer is kept separate from completed-season training data.
+- Historical weather is treated as descriptive reanalysis, not direct stadium-sensor measurement or guaranteed pre-kickoff information.
+- The final test set is reserved for evaluation and is not used for model tuning.
+
+## Dashboard
+
+The repository includes a Streamlit dashboard foundation and packaged datasets and model artifacts under `10_Streamlit_Dashboard/`.
+
+Planned dashboard areas:
+
+- Overview
+- Match Predictor
+- Live Match Center
+- Team Intelligence
+- Player Analytics
+- Weather and Stadium
+- Data Explorer
+
+**Deployment status:** Streamlit Community Cloud setup is in progress. A public, continuously available deployment is not claimed here. Live scores also depend on a separately supported data provider, its coverage and licensing terms.
 
 ## Repository Structure
 
@@ -67,64 +114,51 @@ UCL-Match-Intelligence-2026/
 ├── 06_Model_Evaluation/
 ├── 08_Research_Report/
 ├── 09_Documentation/
-├── requirements.txt
+├── 10_Streamlit_Dashboard/
+├── assets/
+│   └── washiul-istiak-hisham.jpg
 ├── README.md
+├── requirements.txt
 └── DATA_SOURCES_AND_LICENSES.md
 ```
 
-Raw source snapshots, API caches and serialized model binaries are excluded
-from this curated public repository.
+Raw source snapshots, API caches and some intermediate artifacts are not included in this curated public repository.
 
 ## Technology
 
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- SciPy
+- Python, Pandas and NumPy
+- Scikit-learn and SciPy
 - Matplotlib
-- Requests
+- Streamlit
 - Joblib
-
-## Planned Dashboard
-
-A Streamlit application is planned with separate sections for:
-
-- Live match center
-- Match prediction
-- Team intelligence
-- Player analytics
-- Stadium and weather analysis
-- Historical data explorer
-
-Live scores will require a separately licensed and supported football data provider.
-The dashboard is not represented as currently deployed.
+- Requests
 
 ## Documentation
 
-See:
+- [Project overview](09_Documentation/PROJECT_OVERVIEW.md)
+- [Data acquisition strategy](09_Documentation/DATA_ACQUISITION_STRATEGY_v1.0.md)
+- [Source registry](09_Documentation/source_registry_v2.csv)
+- [Data dictionary](09_Documentation/data_dictionary_v2.csv)
+- [Final model evaluation and limitations](06_Model_Evaluation/FINAL_MODEL_EVALUATION_AND_LIMITATIONS.md)
+- [Weather and stadium analysis](08_Research_Report/WEATHER_AND_STADIUM_ANALYSIS_FINAL_REPORT.md)
+- [Data sources and licenses](DATA_SOURCES_AND_LICENSES.md)
 
-- `09_Documentation/PROJECT_OVERVIEW.md`
-- `09_Documentation/DATA_ACQUISITION_STRATEGY_v1.0.md`
-- `09_Documentation/source_registry_v2.csv`
-- `09_Documentation/data_dictionary_v2.csv`
-- `06_Model_Evaluation/FINAL_MODEL_EVALUATION_AND_LIMITATIONS.md`
-- `08_Research_Report/WEATHER_AND_STADIUM_ANALYSIS_FINAL_REPORT.md`
-- `DATA_SOURCES_AND_LICENSES.md`
+## Important Limitations
 
-## Limitations
-
-- Player event analysis is limited to nine StatsBomb UCL finals.
+- Player event analysis is limited to nine StatsBomb UCL finals; it is not full-season player coverage.
 - Weather enrichment covers 428 of 2,122 canonical matches.
-- Stadium metadata is incomplete.
-- Historical weather is ERA5 reanalysis, not direct stadium sensor measurement.
+- Stadium metadata and capacity information are incomplete.
+- ERA5 weather values are reanalysis estimates, not direct measurements inside each stadium.
 - The final test set is heavily concentrated in the newer league-phase format.
-- Draw prediction remains a significant weakness of the current classifier.
-- Live data integration and Streamlit deployment are planned, not completed.
+- Draw prediction remains a significant weakness of the current result classifier.
+- Live-score integration and public dashboard availability depend on external services and hosting constraints.
 
-## Research Integrity
+## Data Attribution and Licensing
 
-This project distinguishes source data, derived datasets, analytical outputs
-and model predictions. Source-specific licensing and attribution requirements
-apply. See `DATA_SOURCES_AND_LICENSES.md`.
+This project combines datasets with different licences and attribution requirements. No blanket licence is granted to third-party source data or derived materials. Review `DATA_SOURCES_AND_LICENSES.md` before reusing or redistributing any dataset. Some upstream data-rights questions remain subject to verification.
 
-No blanket licence is granted to third-party data or derived materials.
+---
+
+<p align="center">
+  <sub>UCL Match Intelligence 2026 · Research and analytics project by Washiul Istiak Hisham</sub>
+</p>
