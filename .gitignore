@@ -1,0 +1,37 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*credentials*
+*secret*
+*token*
+*api_key*
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Runtime and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Large raw datasets and API caches
+01_Raw_Data/
+!01_Raw_Data/README.md
+
+# Model training data and serialized binaries
+05_ML_Models/*.csv
+05_ML_Models/serialized_models/*.joblib
+
+# Generated large archives
+*.zip
+
+# Local Git/IDE files
+.idea/
+.vscode/

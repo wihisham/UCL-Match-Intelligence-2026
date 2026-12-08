@@ -1,0 +1,20 @@
+season,source,row_count,data_status,dataset_type
+2010-11,FootballCSV,125,Completed,Group + Knockout
+2011-12,OpenFootball,125,Completed,Main competition
+2012-13,OpenFootball,125,Completed,Main competition
+2013-14,OpenFootball,125,Completed,Main competition
+2014-15,OpenFootball,125,Completed,Main competition
+2015-16,OpenFootball,125,Completed,Main competition
+2016-17,OpenFootball,125,Completed,Main competition
+2017-18,OpenFootball,125,Completed,Main competition
+2018-19,OpenFootball,125,Completed,Main competition
+2019-20,OpenFootball,119,Completed,Main competition
+2020-21,OpenFootball,125,Completed,Main competition
+2021-22,OpenFootball,125,Completed,Main competition
+2022-23,OpenFootball,125,Completed,Main competition
+2023-24,OpenFootball,125,Completed,Main competition
+2024-25,OpenFootball,189,Completed,36-team format
+2025-26,OpenFootball,189,Completed,36-team format
+2026-27,Open-Matchday,90,Provisional,Completed results
+2026-27,Open-Matchday,54,Provisional,Upcoming fixtures
+2026-27,Open-Matchday,270,Provisional,Goal-minute event rows

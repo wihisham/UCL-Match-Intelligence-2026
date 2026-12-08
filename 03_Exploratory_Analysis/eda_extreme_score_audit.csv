@@ -1,0 +1,30 @@
+canonical_match_id,season,match_date,home_team_canonical,away_team_canonical,reg_home_goals,reg_away_goals,total_goals,source,source_match_id
+UCL_00816,2016-17,2016-11-22,Borussia Dortmund,Legia Warszawa,8.0,4.0,12.0,OpenFootball,OF_201617_0069
+UCL_01747,2024-25,2024-09-17,FC Bayern München,GNK Dinamo Zagreb,9.0,2.0,11.0,OpenFootball,OF_202425_0004
+UCL_01132,2019-20,2019-08-14,FC Barcelona,Bayern München,2.0,8.0,10.0,OpenFootball,OF_201920_0115
+UCL_01384,2021-22,2021-09-15,Manchester City,RB Leipzig,6.0,3.0,9.0,OpenFootball,OF_202122_0001
+UCL_01160,2019-20,2019-10-01,Tottenham Hotspur,Bayern München,2.0,7.0,9.0,OpenFootball,OF_201920_0015
+UCL_01861,2024-25,2025-01-21,Sport Lisboa e Benfica,FC Barcelona,4.0,5.0,9.0,OpenFootball,OF_202425_0115
+UCL_01971,2025-26,2025-10-21,Bayer 04 Leverkusen,Paris Saint-Germain FC,2.0,7.0,9.0,OpenFootball,OF_202526_0041
+UCL_02106,2025-26,2026-03-18,FC Barcelona,Newcastle United FC,7.0,2.0,9.0,OpenFootball,OF_202526_0173
+UCL_02118,2025-26,2026-04-28,Paris Saint-Germain FC,FC Bayern München,5.0,4.0,9.0,OpenFootball,OF_202526_0185
+UCL_01562,2022-23,2022-10-25,Paris Saint-Germain,Maccabi Haifa,7.0,2.0,9.0,OpenFootball,OF_202223_0094
+UCL_00660,2015-16,2015-10-20,Bayer 04 Leverkusen,AS Roma,4.0,4.0,8.0,FootballCSV,FC_201516_0125
+UCL_00216,2011-12,2011-12-07,Dinamo Zagreb,Olympique Lyonnais,1.0,7.0,8.0,FootballCSV,FC_201112_0184
+UCL_00195,2011-12,2011-11-22,Real Madrid,Dinamo Zagreb,6.0,2.0,8.0,FootballCSV,FC_201112_0159
+UCL_01186,2019-20,2019-11-05,Chelsea FC,AFC Ajax,4.0,4.0,8.0,OpenFootball,OF_201920_0091
+UCL_01142,2019-20,2019-09-17,RB Salzburg,KRC Genk,6.0,2.0,8.0,OpenFootball,OF_201920_0050
+UCL_00852,2016-17,2017-02-21,Manchester City,AS Monaco,5.0,3.0,8.0,OpenFootball,OF_201617_0101
+UCL_00952,2017-18,2017-11-22,Paris Saint-Germain,Celtic FC,7.0,1.0,8.0,OpenFootball,OF_201718_0022
+UCL_00710,2015-16,2015-12-08,Real Madrid,Malmö FF,8.0,0.0,8.0,FootballCSV,FC_201516_0173
+UCL_00233,2011-12,2012-03-07,FC Barcelona,Bayer 04 Leverkusen,7.0,1.0,8.0,FootballCSV,FC_201112_0196
+UCL_00534,2014-15,2014-10-21,AS Roma,Bayern München,1.0,7.0,8.0,FootballCSV,FC_201415_0124
+UCL_01282,2020-21,2020-11-03,RB Salzburg,Bayern München,2.0,6.0,8.0,OpenFootball,OF_202021_0006
+UCL_01765,2024-25,2024-10-01,Borussia Dortmund,Celtic FC,7.0,1.0,8.0,OpenFootball,OF_202425_0022
+UCL_01713,2023-24,2023-12-13,FC Porto,FK Shakhtar Donetsk,5.0,3.0,8.0,OpenFootball,OF_202324_0096
+UCL_01474,2021-22,2022-03-08,Bayern München,RB Salzburg,7.0,1.0,8.0,OpenFootball,OF_202122_0105
+UCL_01554,2022-23,2022-10-12,Rangers FC,Liverpool FC,1.0,7.0,8.0,OpenFootball,OF_202223_0008
+UCL_01935,2025-26,2025-09-16,Juventus FC,Borussia Dortmund,4.0,4.0,8.0,OpenFootball,OF_202526_0003
+UCL_01907,2024-25,2025-03-04,PSV,Arsenal FC,1.0,7.0,8.0,OpenFootball,OF_202425_0163
+UCL_02022,2025-26,2025-11-26,Paris Saint-Germain FC,Tottenham Hotspur FC,5.0,3.0,8.0,OpenFootball,OF_202526_0085
+UCL_01976,2025-26,2025-10-21,PSV,SSC Napoli,6.0,2.0,8.0,OpenFootball,OF_202526_0045

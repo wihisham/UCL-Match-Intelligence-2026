@@ -1,0 +1,106 @@
+{
+    "project": "UCL Match Intelligence 2026",
+    "step": "23C",
+    "created_utc": "2026-12-08T20:57:29.084202+00:00",
+    "training_data": [
+        "train_dataset.csv",
+        "validation_dataset.csv"
+    ],
+    "training_policy": "Train + validation only",
+    "test_data_used_for_fitting": false,
+    "train_rows": 1464,
+    "validation_rows": 275,
+    "development_rows": 1739,
+    "test_rows": 383,
+    "feature_count": 48,
+    "features": [
+        "season_numeric",
+        "season_elapsed_days",
+        "format_covid_affected",
+        "format_new_league_phase",
+        "home_team_matches",
+        "home_team_last5_matches",
+        "home_team_last5_points",
+        "home_team_last5_wins",
+        "home_team_last5_draws",
+        "home_team_last5_losses",
+        "home_team_last5_goals_for",
+        "home_team_last5_goals_against",
+        "home_team_last5_goal_difference",
+        "home_team_cumulative_points",
+        "home_team_cumulative_goal_difference",
+        "home_team_home_venue_matches",
+        "home_team_home_venue_last5_matches",
+        "home_team_home_venue_last5_points",
+        "home_team_home_venue_last5_wins",
+        "home_team_home_venue_last5_draws",
+        "home_team_home_venue_last5_losses",
+        "home_team_home_venue_last5_goals_for",
+        "home_team_home_venue_last5_goals_against",
+        "home_team_home_venue_last5_goal_difference",
+        "home_team_home_venue_cumulative_points",
+        "home_team_home_venue_cumulative_goal_difference",
+        "away_team_matches",
+        "away_team_last5_matches",
+        "away_team_last5_points",
+        "away_team_last5_wins",
+        "away_team_last5_draws",
+        "away_team_last5_losses",
+        "away_team_last5_goals_for",
+        "away_team_last5_goals_against",
+        "away_team_last5_goal_difference",
+        "away_team_cumulative_points",
+        "away_team_cumulative_goal_difference",
+        "away_team_away_venue_matches",
+        "away_team_away_venue_last5_matches",
+        "away_team_away_venue_last5_points",
+        "away_team_away_venue_last5_wins",
+        "away_team_away_venue_last5_draws",
+        "away_team_away_venue_last5_losses",
+        "away_team_away_venue_last5_goals_for",
+        "away_team_away_venue_last5_goals_against",
+        "away_team_away_venue_last5_goal_difference",
+        "away_team_away_venue_cumulative_points",
+        "away_team_away_venue_cumulative_goal_difference"
+    ],
+    "models": {
+        "match_result_logistic_regression_c10": {
+            "target": "target_match_result",
+            "configuration": {
+                "C": 10,
+                "class_weight": null,
+                "max_iter": 3000,
+                "random_state": 42
+            }
+        },
+        "home_goals_poisson_regression": {
+            "target": "target_home_goals",
+            "configuration": {
+                "alpha": 1.0,
+                "max_iter": 5000,
+                "tol": 1e-06,
+                "scaling": "StandardScaler"
+            }
+        },
+        "away_goals_poisson_regression": {
+            "target": "target_away_goals",
+            "configuration": {
+                "alpha": 1.0,
+                "max_iter": 5000,
+                "tol": 1e-06,
+                "scaling": "StandardScaler"
+            }
+        },
+        "total_goals_dummy_mean": {
+            "target": "target_total_goals",
+            "configuration": {
+                "strategy": "mean"
+            }
+        }
+    },
+    "prediction_postprocessing": {
+        "goal_predictions": "clip(min=0), as in original evaluation"
+    },
+    "sklearn_version": "1.6.1",
+    "joblib_version": "1.6.0"
+}

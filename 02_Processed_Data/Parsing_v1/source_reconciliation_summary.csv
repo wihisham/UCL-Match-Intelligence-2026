@@ -1,0 +1,6 @@
+season,footballcsv_rows,openfootball_rows,matched,unmatched_fc,unmatched_of,same_orientation,reversed_orientation,comparable_scores,score_agreements,score_disagreements
+2011-12,125,125,125,0,0,124,1,121,121,0
+2012-13,125,125,125,0,0,124,1,125,125,0
+2013-14,125,125,125,0,0,125,0,124,124,0
+2014-15,125,125,125,0,0,124,1,123,123,0
+2015-16,125,125,125,0,0,125,0,122,122,0

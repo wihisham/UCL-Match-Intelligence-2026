@@ -1,0 +1,12 @@
+canonical_match_id,match_date,home_team_canonical,away_team_canonical,reg_home_goals,reg_away_goals,source_match_id,source_line_number,corrected_match_date
+UCL_01126,2019-08-07,Juventus,Olympique Lyonnais,2.0,1.0,OF_201920_0110,198.0,2020-08-07
+UCL_01127,2019-08-07,Manchester City,Real Madrid,2.0,1.0,OF_201920_0109,197.0,2020-08-07
+UCL_01128,2019-08-08,Bayern München,Chelsea FC,4.0,1.0,OF_201920_0111,200.0,2020-08-08
+UCL_01129,2019-08-08,FC Barcelona,SSC Napoli,3.0,1.0,OF_201920_0112,201.0,2020-08-08
+UCL_01130,2019-08-12,Atalanta,Paris Saint-Germain,1.0,2.0,OF_201920_0113,206.0,2020-08-12
+UCL_01131,2019-08-13,RB Leipzig,Atlético Madrid,2.0,1.0,OF_201920_0114,208.0,2020-08-13
+UCL_01132,2019-08-14,FC Barcelona,Bayern München,2.0,8.0,OF_201920_0115,210.0,2020-08-14
+UCL_01133,2019-08-15,Manchester City,Olympique Lyonnais,1.0,3.0,OF_201920_0116,212.0,2020-08-15
+UCL_01134,2019-08-18,RB Leipzig,Paris Saint-Germain,0.0,3.0,OF_201920_0117,217.0,2020-08-18
+UCL_01135,2019-08-19,Olympique Lyonnais,Bayern München,0.0,3.0,OF_201920_0118,219.0,2020-08-19
+UCL_01136,2019-08-23,Paris Saint-Germain,Bayern München,0.0,1.0,OF_201920_0119,224.0,2020-08-23

@@ -1,0 +1,2 @@
+season,match_date,pair_key,Team 1,Team 2,raw_ht,home_norm_fc,away_norm_fc,fc_ht_home,fc_ht_away,home_team_raw,away_team_raw,raw_score_text,home_norm_of,away_norm_of,of_ht_home,of_ht_away,ht_comparable,ht_agreement
+2013-14,2014-05-24,"('atleticomadrid', 'realmadrid')",Real Madrid CF › ESP (13),Atletico Madrid › ESP (13),0-0,realmadrid,atleticomadrid,0,0,Real Madrid (ESP),Atlético Madrid (ESP),"4-1 a.e.t. (1-1, 0-1)",realmadrid,atleticomadrid,0.0,1.0,True,False

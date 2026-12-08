@@ -1,0 +1,142 @@
+team_id,canonical_name,name_appearances,cleaned_name_variants,observed_names,review_required,identity_status
+1899hoffenheim,1899 Hoffenheim,6,1,1899 Hoffenheim,False,REVIEWED_OR_SINGLE_NAME
+1fcunionberlin,1. FC Union Berlin,6,1,1. FC Union Berlin,False,REVIEWED_OR_SINGLE_NAME
+acmilan,AC Milan,68,1,AC Milan,False,REVIEWED_OR_SINGLE_NAME
+acspartapraha,AC Sparta Praha,8,1,AC Sparta Praha,False,REVIEWED_OR_SINGLE_NAME
+aekathen,AEK Athen,6,1,AEK Athen,False,REVIEWED_OR_SINGLE_NAME
+afcajax,AFC Ajax,76,1,AFC Ajax,False,REVIEWED_OR_SINGLE_NAME
+ajauxerre,AJ Auxerre,6,1,AJ Auxerre,False,REVIEWED_OR_SINGLE_NAME
+apoelnikosia,APOEL Nikosia,22,1,APOEL Nikosia,False,REVIEWED_OR_SINGLE_NAME
+arsenalfc,Arsenal FC,95,1,Arsenal FC,False,REVIEWED_OR_SINGLE_NAME
+asmonaco,AS Monaco,34,1,AS Monaco,False,REVIEWED_OR_SINGLE_NAME
+asmonacofc,AS Monaco FC,20,1,AS Monaco FC,False,REVIEWED_OR_SINGLE_NAME
+asroma,AS Roma,42,1,AS Roma,False,REVIEWED_OR_SINGLE_NAME
+astana,Astana,6,1,Astana,False,REVIEWED_OR_SINGLE_NAME
+astonvillafc,Aston Villa FC,12,1,Aston Villa FC,False,REVIEWED_OR_SINGLE_NAME
+atalanta,Atalanta,23,1,Atalanta,False,REVIEWED_OR_SINGLE_NAME
+atalantabc,Atalanta BC,22,1,Atalanta BC,False,REVIEWED_OR_SINGLE_NAME
+athleticclub,Athletic Club,8,2,Athletic Bilbao | Athletic Club,False,REVIEWED_OR_SINGLE_NAME
+atleticomadrid,Atlético Madrid,59,2,Atletico Madrid | Atlético Madrid,False,REVIEWED_OR_SINGLE_NAME
+austriawien,Austria Wien,6,1,Austria Wien,False,REVIEWED_OR_SINGLE_NAME
+basel,FC Basel 1893,28,2,Basel | FC Basel 1893,False,REVIEWED_OR_SINGLE_NAME
+bateborisov,BATE Borisov,24,1,BATE Borisov,False,REVIEWED_OR_SINGLE_NAME
+bayerleverkusen,Bayer 04 Leverkusen,52,2,Bayer 04 Leverkusen | Bayer Leverkusen,False,REVIEWED_OR_SINGLE_NAME
+bayernmunchen,Bayern München,141,1,Bayern München,False,REVIEWED_OR_SINGLE_NAME
+besiktas,Beşiktaş,20,1,Beşiktaş,False,REVIEWED_OR_SINGLE_NAME
+bolognafc1909,Bologna FC 1909,8,1,Bologna FC 1909,False,REVIEWED_OR_SINGLE_NAME
+borussiadortmund,Borussia Dortmund,130,1,Borussia Dortmund,False,REVIEWED_OR_SINGLE_NAME
+borussiamonchengladbach,Borussia Mönchengladbach,14,2,Bor. Mönchengladbach | Borussia Monchengladbach,False,REVIEWED_OR_SINGLE_NAME
+bscyoungboys,BSC Young Boys,26,1,BSC Young Boys,False,REVIEWED_OR_SINGLE_NAME
+bursaspor,Bursaspor,6,1,Bursaspor,False,REVIEWED_OR_SINGLE_NAME
+celticfc,Celtic FC,48,1,Celtic FC,False,REVIEWED_OR_SINGLE_NAME
+cfrcluj,CFR Cluj,12,1,CFR Cluj,False,REVIEWED_OR_SINGLE_NAME
+chelsea,Chelsea FC,116,1,Chelsea FC,False,REVIEWED_OR_SINGLE_NAME
+clubatleticodemadrid,Club Atlético de Madrid,36,1,Club Atlético de Madrid,False,REVIEWED_OR_SINGLE_NAME
+clubbruggekv,Club Brugge KV,60,1,Club Brugge KV,False,REVIEWED_OR_SINGLE_NAME
+copenhagen,FC København,28,2,FC København | Kobenhavn,False,REVIEWED_OR_SINGLE_NAME
+crvenazvezda,Crvena Zvezda,12,1,Crvena Zvezda,False,REVIEWED_OR_SINGLE_NAME
+cskamoskva,CSKA Moskva,44,1,CSKA Moskva,False,REVIEWED_OR_SINGLE_NAME
+dinamokiev,Dinamo Kiev,32,1,Dinamo Kiev,False,REVIEWED_OR_SINGLE_NAME
+dinamozagreb,Dinamo Zagreb,36,1,Dinamo Zagreb,False,REVIEWED_OR_SINGLE_NAME
+eintrachtfrankfurt,Eintracht Frankfurt,16,1,Eintracht Frankfurt,False,REVIEWED_OR_SINGLE_NAME
+fcbarcelona,FC Barcelona,167,1,FC Barcelona,False,REVIEWED_OR_SINGLE_NAME
+fcbayernmunchen,FC Bayern München,40,1,FC Bayern München,False,REVIEWED_OR_SINGLE_NAME
+fcinternazionalemilano,FC Internazionale Milano,33,1,FC Internazionale Milano,False,REVIEWED_OR_SINGLE_NAME
+fcmidtjylland,FC Midtjylland,6,1,FC Midtjylland,False,REVIEWED_OR_SINGLE_NAME
+fcredbullsalzburg,FC Red Bull Salzburg,14,1,FC Red Bull Salzburg,False,REVIEWED_OR_SINGLE_NAME
+fcschalke04,FC Schalke 04,44,1,FC Schalke 04,False,REVIEWED_OR_SINGLE_NAME
+fcsheriff,FC Sheriff,6,1,FC Sheriff,False,REVIEWED_OR_SINGLE_NAME
+fctwente,FC Twente,6,1,FC Twente,False,REVIEWED_OR_SINGLE_NAME
+ferencvarositc,Ferencvárosi TC,6,1,Ferencvárosi TC,False,REVIEWED_OR_SINGLE_NAME
+feyenoord,Feyenoord,6,1,Feyenoord,False,REVIEWED_OR_SINGLE_NAME
+feyenoordrotterdam,Feyenoord Rotterdam,18,1,Feyenoord Rotterdam,False,REVIEWED_OR_SINGLE_NAME
+fkbodglimt,FK Bodø/Glimt,12,1,FK Bodø/Glimt,False,REVIEWED_OR_SINGLE_NAME
+fkcrvenazvezda,FK Crvena Zvezda,14,1,FK Crvena Zvezda,False,REVIEWED_OR_SINGLE_NAME
+fkkairat,FK Kairat,8,1,FK Kairat,False,REVIEWED_OR_SINGLE_NAME
+fkkrasnodar,FK Krasnodar,6,1,FK Krasnodar,False,REVIEWED_OR_SINGLE_NAME
+fkrostov,FK Rostov,6,1,FK Rostov,False,REVIEWED_OR_SINGLE_NAME
+fkshakhtardonetsk,FK Shakhtar Donetsk,14,1,FK Shakhtar Donetsk,False,REVIEWED_OR_SINGLE_NAME
+galatasaray,Galatasaray,30,2,Galatasaray | Galatasaray İstanbul AŞ,False,REVIEWED_OR_SINGLE_NAME
+galatasaraysk,Galatasaray SK,18,1,Galatasaray SK,False,REVIEWED_OR_SINGLE_NAME
+gironafc,Girona FC,8,1,Girona FC,False,REVIEWED_OR_SINGLE_NAME
+gnkdinamozagreb,GNK Dinamo Zagreb,8,1,GNK Dinamo Zagreb,False,REVIEWED_OR_SINGLE_NAME
+hapoeltelaviv,Hapoel Tel Aviv,6,1,Hapoel Tel Aviv,False,REVIEWED_OR_SINGLE_NAME
+inter,Inter,39,2,Inter | Internazionale,False,REVIEWED_OR_SINGLE_NAME
+istanbulbasaksehir,İstanbul Başakşehir,6,1,İstanbul Başakşehir,False,REVIEWED_OR_SINGLE_NAME
+juventus,Juventus,100,1,Juventus,False,REVIEWED_OR_SINGLE_NAME
+juventusfc,Juventus FC,20,1,Juventus FC,False,REVIEWED_OR_SINGLE_NAME
+kaagent,KAA Gent,8,1,KAA Gent,False,REVIEWED_OR_SINGLE_NAME
+krcgenk,KRC Genk,12,1,KRC Genk,False,REVIEWED_OR_SINGLE_NAME
+lazioroma,Lazio Roma,8,1,Lazio Roma,False,REVIEWED_OR_SINGLE_NAME
+legiawarszawa,Legia Warszawa,6,1,Legia Warszawa,False,REVIEWED_OR_SINGLE_NAME
+leicestercity,Leicester City,10,1,Leicester City,False,REVIEWED_OR_SINGLE_NAME
+lilleosc,Lille OSC,36,1,Lille OSC,False,REVIEWED_OR_SINGLE_NAME
+liverpoolfc,Liverpool FC,93,1,Liverpool FC,False,REVIEWED_OR_SINGLE_NAME
+lokomotivmoskva,Lokomotiv Moskva,18,1,Lokomotiv Moskva,False,REVIEWED_OR_SINGLE_NAME
+maccabihaifa,Maccabi Haifa,6,1,Maccabi Haifa,False,REVIEWED_OR_SINGLE_NAME
+maccabitelaviv,Maccabi Tel Aviv,6,1,Maccabi Tel Aviv,False,REVIEWED_OR_SINGLE_NAME
+malagacf,Malaga CF,10,1,Malaga CF,False,REVIEWED_OR_SINGLE_NAME
+malmo,Malmö FF,12,2,Malmo FF | Malmö FF,False,REVIEWED_OR_SINGLE_NAME
+manchestercity,Manchester City,75,2,Manchester City | Manchester City FC,False,REVIEWED_OR_SINGLE_NAME
+manchesterunited,Manchester United,49,2,Manchester United | Manchester United FC,False,REVIEWED_OR_SINGLE_NAME
+montpellierhsc,Montpellier HSC,6,1,Montpellier HSC,False,REVIEWED_OR_SINGLE_NAME
+mskzilina,MSK Zilina,6,1,MSK Zilina,False,REVIEWED_OR_SINGLE_NAME
+newcastleunitedfc,Newcastle United FC,18,1,Newcastle United FC,False,REVIEWED_OR_SINGLE_NAME
+nkmaribor,NK Maribor,12,1,NK Maribor,False,REVIEWED_OR_SINGLE_NAME
+nordsjaelland,Nordsjaelland,6,1,Nordsjaelland,False,REVIEWED_OR_SINGLE_NAME
+olympiakos,Olympiacos,32,2,Olympiacos | Olympiakos Piraeus,False,REVIEWED_OR_SINGLE_NAME
+olympiquedemarseille,Olympique de Marseille,8,1,Olympique de Marseille,False,REVIEWED_OR_SINGLE_NAME
+olympiquelyonnais,Olympique Lyonnais,24,2,Olympique Lyon | Olympique Lyonnais,False,REVIEWED_OR_SINGLE_NAME
+olympiquemarseille,Olympique Marseille,36,1,Olympique Marseille,False,REVIEWED_OR_SINGLE_NAME
+otelulgalati,Otelul Galati,6,1,Otelul Galati,False,REVIEWED_OR_SINGLE_NAME
+paeolympiakossfp,PAE Olympiakos SFP,10,1,PAE Olympiakos SFP,False,REVIEWED_OR_SINGLE_NAME
+panathinaikosfc,Panathinaikos FC,6,1,Panathinaikos FC,False,REVIEWED_OR_SINGLE_NAME
+paphosfc,Paphos FC,8,1,Paphos FC,False,REVIEWED_OR_SINGLE_NAME
+parissaintgermain,Paris Saint-Germain,103,1,Paris Saint-Germain,False,REVIEWED_OR_SINGLE_NAME
+parissaintgermainfc,Paris Saint-Germain FC,46,1,Paris Saint-Germain FC,False,REVIEWED_OR_SINGLE_NAME
+partizanbelgrade,Partizan Belgrade,6,1,Partizan Belgrade,False,REVIEWED_OR_SINGLE_NAME
+pfcludogoretsrazgrad,PFC Ludogorets Razgrad,12,1,PFC Ludogorets Razgrad,False,REVIEWED_OR_SINGLE_NAME
+porto,FC Porto,94,1,FC Porto,False,REVIEWED_OR_SINGLE_NAME
+psv,PSV,28,1,PSV,False,REVIEWED_OR_SINGLE_NAME
+psveindhoven,PSV Eindhoven,20,1,PSV Eindhoven,False,REVIEWED_OR_SINGLE_NAME
+qarabagagdamfk,Qarabağ Ağdam FK,10,1,Qarabağ Ağdam FK,False,REVIEWED_OR_SINGLE_NAME
+qarabagfk,Qarabağ FK,6,1,Qarabağ FK,False,REVIEWED_OR_SINGLE_NAME
+racingclubdelens,Racing Club de Lens,6,1,Racing Club de Lens,False,REVIEWED_OR_SINGLE_NAME
+rangersfc,Rangers FC,12,1,Rangers FC,False,REVIEWED_OR_SINGLE_NAME
+rbleipzig,RB Leipzig,54,1,RB Leipzig,False,REVIEWED_OR_SINGLE_NAME
+rbsalzburg,RB Salzburg,26,1,RB Salzburg,False,REVIEWED_OR_SINGLE_NAME
+realmadrid,Real Madrid,115,2,Real Madrid | Real Madrid CF,False,REVIEWED_OR_SINGLE_NAME
+realsociedad,Real Sociedad,6,1,Real Sociedad,False,REVIEWED_OR_SINGLE_NAME
+realsociedaddefutbol,Real Sociedad de Fútbol,8,1,Real Sociedad de Fútbol,False,REVIEWED_OR_SINGLE_NAME
+royalantwerpfc,Royal Antwerp FC,6,1,Royal Antwerp FC,False,REVIEWED_OR_SINGLE_NAME
+royaleunionsaintgilloise,Royale Union Saint-Gilloise,8,1,Royale Union Saint-Gilloise,False,REVIEWED_OR_SINGLE_NAME
+rscanderlecht,RSC Anderlecht,24,1,RSC Anderlecht,False,REVIEWED_OR_SINGLE_NAME
+rubinkazan,Rubin Kazan,6,1,Rubin Kazan,False,REVIEWED_OR_SINGLE_NAME
+sevillafc,Sevilla FC,50,1,Sevilla FC,False,REVIEWED_OR_SINGLE_NAME
+shakhtardonetsk,Shakhtar Donetsk,82,1,Shakhtar Donetsk,False,REVIEWED_OR_SINGLE_NAME
+skslaviapraha,SK Slavia Praha,8,1,SK Slavia Praha,False,REVIEWED_OR_SINGLE_NAME
+skslovanbratislava,ŠK Slovan Bratislava,8,1,ŠK Slovan Bratislava,False,REVIEWED_OR_SINGLE_NAME
+sksturmgraz,SK Sturm Graz,8,1,SK Sturm Graz,False,REVIEWED_OR_SINGLE_NAME
+slaviapraha,Slavia Praha,6,1,Slavia Praha,False,REVIEWED_OR_SINGLE_NAME
+slbenfica,SL Benfica,90,1,SL Benfica,False,REVIEWED_OR_SINGLE_NAME
+spartakmoskva,Spartak Moskva,18,1,Spartak Moskva,False,REVIEWED_OR_SINGLE_NAME
+sportingbraga,Sporting Braga,12,1,Sporting Braga,False,REVIEWED_OR_SINGLE_NAME
+sportingclubedebraga,Sporting Clube de Braga,6,1,Sporting Clube de Braga,False,REVIEWED_OR_SINGLE_NAME
+sportingclubedeportugal,Sporting Clube de Portugal,22,1,Sporting Clube de Portugal,False,REVIEWED_OR_SINGLE_NAME
+sportingcp,Sporting CP,32,1,Sporting CP,False,REVIEWED_OR_SINGLE_NAME
+sportlisboaebenfica,Sport Lisboa e Benfica,28,1,Sport Lisboa e Benfica,False,REVIEWED_OR_SINGLE_NAME
+sscnapoli,SSC Napoli,68,1,SSC Napoli,False,REVIEWED_OR_SINGLE_NAME
+sslazio,SS Lazio,8,1,SS Lazio,False,REVIEWED_OR_SINGLE_NAME
+stadebrestois29,Stade Brestois 29,10,1,Stade Brestois 29,False,REVIEWED_OR_SINGLE_NAME
+staderennais,Stade Rennais,6,1,Stade Rennais,False,REVIEWED_OR_SINGLE_NAME
+steauabucuresti,Steaua Bucuresti,6,1,Steaua Bucuresti,False,REVIEWED_OR_SINGLE_NAME
+tottenhamhotspur,Tottenham Hotspur,43,1,Tottenham Hotspur,False,REVIEWED_OR_SINGLE_NAME
+tottenhamhotspurfc,Tottenham Hotspur FC,20,1,Tottenham Hotspur FC,False,REVIEWED_OR_SINGLE_NAME
+trabzonspor,Trabzonspor AŞ,6,1,Trabzonspor AŞ,False,REVIEWED_OR_SINGLE_NAME
+valenciacf,Valencia CF,42,1,Valencia CF,False,REVIEWED_OR_SINGLE_NAME
+vfbstuttgart,VfB Stuttgart,8,1,VfB Stuttgart,False,REVIEWED_OR_SINGLE_NAME
+vflwolfsburg,VfL Wolfsburg,16,1,VfL Wolfsburg,False,REVIEWED_OR_SINGLE_NAME
+viktoriaplzen,Viktoria Plzeň,12,2,Viktoria Plzen | Viktoria Plzeň,False,REVIEWED_OR_SINGLE_NAME
+villarrealcf,Villarreal CF,26,1,Villarreal CF,False,REVIEWED_OR_SINGLE_NAME
+werderbremen,Werder Bremen,6,1,Werder Bremen,False,REVIEWED_OR_SINGLE_NAME
+zenitstpetersburg,Zenit St. Petersburg,54,1,Zenit St. Petersburg,False,REVIEWED_OR_SINGLE_NAME

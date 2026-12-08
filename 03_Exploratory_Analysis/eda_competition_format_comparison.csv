@@ -1,0 +1,4 @@
+format_period,matches,total_goals,avg_goals,avg_home_goals,avg_away_goals,home_wins,draws,away_wins,home_wins_pct,draws_pct,away_wins_pct
+COVID_AFFECTED,119,382.0,3.21,1.672,1.538,52,23,44,43.697,19.328,36.975
+NEW_LEAGUE_PHASE,378,1269.0,3.357,1.918,1.439,191,60,127,50.529,15.873,33.598
+TRADITIONAL,1625,4762.0,2.93,1.663,1.267,774,349,502,47.631,21.477,30.892
