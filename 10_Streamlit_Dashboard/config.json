@@ -1,0 +1,15 @@
+{
+    "project_name": "UCL Match Intelligence 2026",
+    "dashboard_version": "0.1.0",
+    "historical_seasons": "2010/11\u20132025/26",
+    "provisional_season": "2026/27",
+    "timezone": "UTC",
+    "auto_refresh_seconds": 300,
+    "data_policy": {
+        "preserve_missing_values": true,
+        "no_fabricated_data": true,
+        "historical_weather_is_descriptive": true,
+        "live_data_separate_from_historical_models": true
+    },
+    "created_at_utc": "2026-12-08T21:55:59.075494+00:00"
+}

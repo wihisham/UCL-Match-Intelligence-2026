@@ -1,0 +1,38 @@
+{
+    "canonical_matches": {
+        "filename": "ucl_canonical_matches_2010_2026.csv",
+        "size_bytes": 682830,
+        "sha256": "63a5a1b979ef138aaa090af307e4e261fdfc2ebc7da812ce17ca7d7d6439e56f",
+        "verified": true
+    },
+    "model_dataset": {
+        "filename": "ucl_model_dataset_v2.csv",
+        "size_bytes": 560457,
+        "sha256": "c77db0801b044654daac694e588ceeec4b4845bc2b785057eec06945778256b2",
+        "verified": true
+    },
+    "match_result_model": {
+        "filename": "match_result_logistic_regression_c10.joblib",
+        "size_bytes": 3832,
+        "sha256": "9e6b65752c59073227e2b4fa091582bdccf235ca0e77613b3953f9872700d963",
+        "verified": true
+    },
+    "home_goals_model": {
+        "filename": "home_goals_poisson_regression.joblib",
+        "size_bytes": 3053,
+        "sha256": "6f5deb132ca9785d849ded6e1b9680194252ad260702c0457a61ae9c2a569d67",
+        "verified": true
+    },
+    "away_goals_model": {
+        "filename": "away_goals_poisson_regression.joblib",
+        "size_bytes": 3048,
+        "sha256": "0ed479df434b18cab232b6f828275e47759c1cb1f32b893fa7643705198c1d3a",
+        "verified": true
+    },
+    "total_goals_model": {
+        "filename": "total_goals_dummy_mean.joblib",
+        "size_bytes": 768,
+        "sha256": "d6bc7d41ed857105bf92b4abf53c6b5987fef6ee54297f343149c8aeed860849",
+        "verified": true
+    }
+}

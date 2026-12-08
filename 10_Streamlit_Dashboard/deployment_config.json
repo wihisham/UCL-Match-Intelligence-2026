@@ -1,0 +1,9 @@
+{
+    "platform": "Streamlit Community Cloud",
+    "budget_usd_monthly": 0,
+    "entrypoint": "10_Streamlit_Dashboard/app.py",
+    "github_branch": "main",
+    "idle_hibernation_hours": 12,
+    "always_on_guaranteed": false,
+    "deployment_status": "READY_FOR_COMMUNITY_CLOUD"
+}
