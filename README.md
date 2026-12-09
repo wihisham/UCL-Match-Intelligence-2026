@@ -50,6 +50,31 @@ The project is designed as a transparent and reproducible research prototype. Th
 
 Coverage differs by source. Supplementary player and weather figures do not imply complete information for every canonical match.
 
+## Research visualizations
+
+The figures below are generated from the committed EDA and evaluation summaries. They are descriptive views of the historical dataset and retrospective test results.
+
+### Historical match outcomes
+
+![Historical match outcome distribution](assets/figures/match_outcome_distribution.svg)
+
+### Chronological evaluation split
+
+![Chronological train validation test split](assets/figures/chronological_split.svg)
+
+### Test-set class-wise performance
+
+![Class-wise F1 scores](assets/figures/classwise_f1.svg)
+
+The draw-class F1 score is notably weak (0.07), so the overall accuracy should not be read as balanced performance across all three outcomes.
+
+### Weather data coverage
+
+![Weather data coverage](assets/figures/weather_coverage.svg)
+
+Weather is a separate descriptive subset (428 of 2,122 matches) and is not used as a pre-match model feature.
+
+
 ## Research modules
 
 - **Historical Match Intelligence:** Results, score patterns, season trends and source-reconciled match records.
