@@ -8,7 +8,7 @@ A reproducible UEFA Champions League historical analytics and machine-learning p
 - Model dataset: 2,122 rows with 48 pre-match predictors and four targets.
 - 2026/27 provisional data: maintained separately; excluded from canonical model training.
 - Stadium/weather research subset: 428 matches, 49 stadiums, 2010/11–2021/22 (20.17% of canonical matches).
-- Player event data: limited StatsBomb UCL coverage; not a complete season-wide player database.
+- Player event/lineup inventory: nine StatsBomb UCL finals from 2010–2019; no 360 data in the audited sample. Underlying event/lineup JSON is not yet integrated into dashboard player metrics.
 
 ## Objectives and Current Implementation
 | Module | Current state |
@@ -17,7 +17,7 @@ A reproducible UEFA Champions League historical analytics and machine-learning p
 | Home/away goal prediction | Saved Poisson Regression pipelines |
 | Total-goals prediction | Dummy Mean baseline; not a match-specific learned model |
 | Team analytics | Historical W/D/L, points, goals, form and head-to-head dashboard |
-| Player analytics | Coverage-limited; full player dashboard withheld pending ingestion and audit |
+| Player analytics | Nine-final coverage inventory exposed; player metrics withheld pending event/lineup ingestion and validation |
 | Stadium/weather | Separate descriptive research completed for 428 matches; not used by prediction models |
 | Live Match Center | No verified live data provider connected |
 | Data Explorer | Canonical match filtering and CSV export |
