@@ -126,26 +126,46 @@ if st.button("Run historical model prediction", type="primary"):
 
         result_model = models["match_result"]
         probabilities = result_model.predict_proba(feature_row)[0]
-        classes = list(result_model.classes_)
+        classes = [str(label).strip().upper() for label in result_model.classes_]
+        required_classes = {"H", "D", "A"}
+        if set(classes) != required_classes or len(classes) != 3:
+            raise ValueError(
+                "The saved result model must expose H, D and A classes; "
+                f"received: {classes}"
+            )
+
+        # Normalize defensively so the displayed three percentages total 100%.
+        probability_total = float(sum(probabilities))
+        if probability_total <= 0:
+            raise ValueError("The result model returned invalid probabilities.")
         probability_map = {
-            str(label): float(probability)
+            label: float(probability) / probability_total
             for label, probability in zip(classes, probabilities)
         }
-        predicted_class = classes[int(probabilities.argmax())]
+        predicted_class = max(probability_map, key=probability_map.get)
 
         home_goals = float(models["home_goals"].predict(feature_row)[0])
         away_goals = float(models["away_goals"].predict(feature_row)[0])
         predicted_home = max(0, int(round(home_goals)))
         predicted_away = max(0, int(round(away_goals)))
 
-        st.subheader("Model output")
+        st.subheader("Historical outcome probabilities")
+        st.caption(
+            "Percentages are the saved model's class probabilities for this "
+            "historical test date; they are not live or upcoming-match forecasts."
+        )
         p1, p2, p3 = st.columns(3)
-        p1.metric("Home win", f'{probability_map.get("H", 0.0):.1%}')
-        p2.metric("Draw", f'{probability_map.get("D", 0.0):.1%}')
-        p3.metric("Away win", f'{probability_map.get("A", 0.0):.1%}')
-        st.metric("Model's most likely outcome", {
-            "H": "Home Win", "D": "Draw", "A": "Away Win"
-        }.get(str(predicted_class), str(predicted_class)))
+        p1.metric("Home win", f'{probability_map["H"]:.1%}')
+        p2.metric("Draw", f'{probability_map["D"]:.1%}')
+        p3.metric("Away win", f'{probability_map["A"]:.1%}')
+        for label, title in (
+            ("H", "Home win"), ("D", "Draw"), ("A", "Away win")
+        ):
+            st.progress(probability_map[label], text=f"{title}: {probability_map[label]:.1%}")
+        st.metric(
+            "Model's most likely outcome",
+            {"H": "Home Win", "D": "Draw", "A": "Away Win"}[predicted_class]
+        )
         g1, g2 = st.columns(2)
         g1.metric("Home goals estimate", f"{home_goals:.2f}")
         g2.metric("Away goals estimate", f"{away_goals:.2f}")
