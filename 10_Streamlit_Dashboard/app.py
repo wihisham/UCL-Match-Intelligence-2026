@@ -183,33 +183,71 @@ elif page == "Data Explorer":
 
 elif page == "Player Analytics":
     st.title("👤 Player Analytics")
-    st.caption("StatsBomb Open Data coverage inventory; not full UCL-season player coverage.")
+    st.caption("Event-derived player metrics from nine StatsBomb UCL finals (2010/11–2018/19); limited-sample analysis only.")
+    stats_path = APP_DIR / "data" / "statsbomb_ucl_finals_player_match_stats.csv"
     coverage_path = APP_DIR / "data" / "statsbomb_ucl_finals_coverage.csv"
+    if stats_path.exists():
+        player_stats = pd.read_csv(stats_path)
+        for col in ["minutes_from_position_segments", "passes_attempted", "passes_completed",
+                    "shots", "goals", "shot_xg_sum", "key_passes_to_goals", "carries",
+                    "dribbles", "ball_recoveries", "interceptions", "yellow_cards", "red_cards"]:
+            player_stats[col] = pd.to_numeric(player_stats[col], errors="coerce").fillna(0)
+        played = player_stats[player_stats["minutes_from_position_segments"] > 0].copy()
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Finals analysed", player_stats["match_id"].nunique())
+        c2.metric("Player records", len(player_stats))
+        c3.metric("Players with recorded minutes", played["player_id"].nunique())
+        c4.metric("Event records parsed", "34,825")
+        st.caption("Metrics are event counts and sums from the available match files, not official player ratings or full-season totals.")
+        st.subheader("Player leaderboard")
+        agg = played.groupby(["player_id", "player_name", "team"], as_index=False).agg(
+            finals_played=("match_id", "nunique"),
+            minutes=("minutes_from_position_segments", "sum"),
+            goals=("goals", "sum"),
+            shots=("shots", "sum"),
+            xG=("shot_xg_sum", "sum"),
+            key_passes_to_goals=("key_passes_to_goals", "sum"),
+            passes_attempted=("passes_attempted", "sum"),
+            passes_completed=("passes_completed", "sum"),
+            carries=("carries", "sum"),
+            dribbles=("dribbles", "sum"),
+            ball_recoveries=("ball_recoveries", "sum"),
+            interceptions=("interceptions", "sum"),
+            yellow_cards=("yellow_cards", "sum"),
+            red_cards=("red_cards", "sum")
+        )
+        agg["pass_accuracy_pct"] = (100 * agg["passes_completed"] / agg["passes_attempted"].replace(0, pd.NA)).round(1)
+        sort_metric = st.selectbox("Rank players by", ["goals", "xG", "shots", "key_passes_to_goals",
+                                                        "passes_completed", "carries", "ball_recoveries",
+                                                        "minutes"])
+        leaderboard = agg.sort_values([sort_metric, "minutes"], ascending=False)
+        st.dataframe(leaderboard.head(20), use_container_width=True, hide_index=True)
+        st.download_button("Download player leaderboard", data=leaderboard.to_csv(index=False).encode("utf-8"),
+                           file_name="statsbomb_ucl_finals_player_leaderboard.csv", mime="text/csv")
+        st.subheader("Match-level player records")
+        search_name = st.text_input("Search player or team")
+        detail = played.copy()
+        if search_name.strip():
+            mask = detail["player_name"].str.contains(search_name, case=False, na=False) | detail["team"].str.contains(search_name, case=False, na=False)
+            detail = detail[mask]
+        detail_cols = ["season", "match_date", "home_team", "away_team", "score", "player_name", "team",
+                       "minutes_from_position_segments", "goals", "shots", "shot_xg_sum",
+                       "passes_attempted", "passes_completed", "key_passes_to_goals",
+                       "carries", "dribbles", "ball_recoveries", "interceptions", "yellow_cards", "red_cards"]
+        st.dataframe(detail[detail_cols].sort_values(["match_date", "team", "player_name"]),
+                     use_container_width=True, hide_index=True)
+        st.download_button("Download player match data", data=player_stats.to_csv(index=False).encode("utf-8"),
+                           file_name="statsbomb_ucl_finals_player_match_stats.csv", mime="text/csv")
+    else:
+        st.warning("Player match data is not available in this deployment yet.")
     if coverage_path.exists():
         player_coverage = pd.read_csv(coverage_path)
-        c1, c2, c3 = st.columns(3)
-        c1.metric("UCL finals with event + lineup files", len(player_coverage))
-        c2.metric("Coverage window", "2010–2019")
-        c3.metric("360 data in audited sample", "0")
-        st.subheader("Available match-level coverage")
-        st.dataframe(
-            player_coverage[["date", "season", "home_team", "away_team",
-                             "home_score", "away_score", "stadium"]],
-            use_container_width=True,
-            hide_index=True
-        )
-        st.download_button(
-            "Download coverage inventory",
-            data=player_coverage.to_csv(index=False).encode("utf-8"),
-            file_name="statsbomb_ucl_finals_coverage.csv",
-            mime="text/csv"
-        )
-    else:
-        st.warning("The StatsBomb match-level coverage inventory is not available in this deployment.")
-    st.warning("Interpretation: the audit confirms event and lineup files for these nine finals only. It does not establish complete player coverage across UCL seasons, and the 360 dataset has no records in the audited sample.")
-    st.info("Player-level performance charts are withheld until the underlying event and lineup JSON files are ingested, linked to canonical match IDs, and validated. The coverage inventory is not itself player-performance data; no player statistics are fabricated.")
-    st.caption("Audit source: 09_Documentation/statsbomb_match_level_audit.csv and 09_Documentation/statsbomb_coverage_audit.csv")
-
+        st.subheader("Coverage boundary")
+        st.dataframe(player_coverage[["date", "season", "home_team", "away_team",
+                                      "home_score", "away_score", "stadium"]],
+                     use_container_width=True, hide_index=True)
+    st.warning("This dataset covers nine finals only. It is not complete UCL season coverage, and no StatsBomb 360 data was found in the audited sample. Zero-minute lineup-sheet entries are excluded from played-player leaderboards.")
+    st.caption("Source: StatsBomb Open Data (Hudl). Public research outputs must credit StatsBomb and use its logo as requested in the source repository README. Methodology: 09_Documentation/STATSBOMB_PLAYER_DATA_INGESTION_AUDIT_2026-12-09.md.")
 elif page == "Weather & Stadium":
     st.title("🌦️ Weather & Stadium Intelligence")
     st.caption("Separate descriptive research subset; not part of the canonical prediction feature matrix.")
