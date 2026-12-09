@@ -48,6 +48,12 @@ The separate weather report documents 428 match-level ERA5 weather records linke
 
 The weather research report is available at `08_Research_Report/WEATHER_AND_STADIUM_ANALYSIS_FINAL_REPORT.md`. The weather-enriched dataset is not assumed to be bundled in the Streamlit dashboard unless its file is explicitly present.
 
+## Final Research Report and Release Audit
+
+- Integrated research report: `08_Research_Report/UCL_MATCH_INTELLIGENCE_2026_FINAL_RESEARCH_REPORT.md`.
+- Final release audit: `09_Documentation/FINAL_RELEASE_AUDIT_2026-12-09.md`.
+- The model registry now uses portable dashboard-relative artifact filenames; live deployment verification remains a separate release gate.
+
 ## Dashboard
 Streamlit application entrypoint: `10_Streamlit_Dashboard/app.py`.
 Modules include Overview, Match Predictor, Team Intelligence, Player Analytics, Weather & Stadium, Live Match Center and Data Explorer. Player analytics remains explicitly sample-limited; live data remains provider-limited.
