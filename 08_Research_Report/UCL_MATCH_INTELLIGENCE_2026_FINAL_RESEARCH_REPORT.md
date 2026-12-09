@@ -81,7 +81,7 @@ The separate weather/stadium research subset contains **428 matches**, **49 stad
 
 ![Weather variable correlation matrix](../assets/figures/notebook/23_weather_correlation_matrix.png)
 
-*Figure 6. Pearson correlations among the eight weather variables in the 428-match descriptive subset. Correlation does not establish causality.*
+*Figure 1. Pearson correlations among the eight weather variables in the 428-match descriptive subset. Correlation does not establish causality.*
 
 ![Weather data coverage](../assets/figures/weather_coverage.svg)
 
@@ -140,21 +140,21 @@ The most frequent total-goal outcomes were two goals (490 matches; 23.09%) and t
 
 ![Historical match outcome distribution](../assets/figures/notebook/03_match_result_distribution.png)
 
-*Figure 1. Regulation-time result distribution across the 2,122-match canonical dataset, exported from the original notebook output.*
+*Figure 2. Regulation-time result distribution across the 2,122-match canonical dataset, exported from the original notebook output.*
 
 ![UCL scoreline frequency matrix](../assets/figures/notebook/09_ucl_scoreline_frequency_matrix.png)
 
-*Figure 2. Frequency of regulation-time scorelines in the historical match sample.*
+*Figure 3. Frequency of regulation-time scorelines in the historical match sample.*
 
 ### 4.3 Season trends
 
 ![Matches by season](../assets/figures/notebook/01_matches_by_season.png)
 
-*Figure 3. Match counts by completed season in the canonical dataset.*
+*Figure 4. Match counts by completed season in the canonical dataset.*
 
 ![Average goals per match by season](../assets/figures/notebook/02_average_goals_by_season.png)
 
-*Figure 4. Average regulation-time goals per match by season.*
+*Figure 5. Average regulation-time goals per match by season.*
 
 Average goals per match varied across seasons. The EDA table records 2.84 goals per match in 2010/11, 3.21 in 2017/18, 3.21 in 2019/20, 3.27 in 2024/25 and 3.44 in 2025/26. These differences are descriptive and should not be interpreted as causal effects of competition format. Changes in the number and type of matches, source coverage, and season composition may influence comparisons.
 
@@ -199,7 +199,7 @@ The final test set was reserved from model fitting and model selection according
 
 ![Chronological data partition](../assets/figures/chronological_split.svg)
 
-*Figure 5. Chronological train, validation and test partition sizes.*
+*Figure 6. Chronological train, validation and test partition sizes.*
 
 ### 6.2 Selected estimators
 
@@ -246,7 +246,7 @@ The validation macro F1 was 0.4779, so performance declined on the final test se
 
 ![Class-wise F1 scores](../assets/figures/classwise_f1.svg)
 
-*Figure 6. Test-set F1 by outcome class. Draw recognition is substantially weaker than home-win and away-win classification.*
+*Figure 7. Test-set F1 by outcome class. Draw recognition is substantially weaker than home-win and away-win classification.*
 
 ### 7.3 Goal-estimation interpretation
 
@@ -256,7 +256,7 @@ The total-goals Dummy Mean model achieved negative test R² (-0.0396). This is e
 
 ![Goal estimation test MAE](../assets/figures/goal_model_mae.svg)
 
-*Figure 7. Mean absolute error for the two Poisson goal models and the total-goals Dummy Mean baseline. Lower values indicate smaller absolute errors; the baseline is not match-specific.*
+*Figure 8. Mean absolute error for the two Poisson goal models and the total-goals Dummy Mean baseline. Lower values indicate smaller absolute errors; the baseline is not match-specific.*
 
 ### 7.4 Season-wise test results
 
