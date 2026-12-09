@@ -216,7 +216,7 @@ elif page == "Player Analytics":
             yellow_cards=("yellow_cards", "sum"),
             red_cards=("red_cards", "sum")
         )
-        agg["pass_accuracy_pct"] = (100 * agg["passes_completed"] / agg["passes_attempted"].replace(0, pd.NA)).round(1)
+        agg["pass_accuracy_pct"] = (100 * agg["passes_completed"] / agg["passes_attempted"].where(agg["passes_attempted"] != 0)).round(1)
         sort_metric = st.selectbox("Rank players by", ["goals", "xG", "shots", "key_passes_to_goals",
                                                         "passes_completed", "carries", "ball_recoveries",
                                                         "minutes"])
