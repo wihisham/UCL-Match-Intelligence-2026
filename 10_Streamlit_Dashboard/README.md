@@ -37,11 +37,29 @@ The four model artifacts are stored in `models/`. The registry uses artifact fil
 - The predictor uses UCL history only.
 - The feature vector contains 48 pre-match predictors.
 - Team-form features are computed from completed matches before the selected fixture date.
-- The season anchor should be the actual first UCL match date for the selected season because `season_elapsed_days` is measured from that date.
+- The season anchor must be the actual first UCL match date and must belong to the same UCL season as the selected fixture.
 - Domestic-league form, injuries, confirmed lineups, transfers and live market information are not included.
 - Historical model evaluation does not establish future live forecasting performance.
 - Draw prediction is weak; the total-goals estimator is a Dummy Mean baseline.
 - Outputs are estimates, not guaranteed scores. This dashboard is for research and educational analysis, not wagering decisions.
+
+## Automated QA
+
+The repository includes prediction smoke tests for:
+
+- Loading all four registered model artifacts and checking the 48-feature schema.
+- Building a pre-match feature row and checking output shape, order and missing values.
+- Running all four saved estimators and validating finite outputs and normalized result probabilities.
+- Rejecting same-team fixtures and season-anchor mismatches.
+
+Run from the repository root:
+
+```bash
+python -m pip install pytest
+python -m pytest -q tests/test_dashboard_prediction.py
+```
+
+GitHub Actions workflow: `.github/workflows/dashboard-qa.yml`. A workflow file being present does not itself prove that a run passed; check the Actions run status before release certification.
 
 ## Data coverage
 
