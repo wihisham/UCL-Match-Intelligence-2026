@@ -67,7 +67,7 @@ if page == "Overview":
                          "reg_home_goals", "reg_away_goals", "stage"]],
                  use_container_width=True, hide_index=True)
     st.subheader("Platform modules")
-    st.markdown("- **Match Predictor:** existing saved models; no retraining.\n- **Team Intelligence:** historical team performance, form and head-to-head.\n- **Data Explorer:** filter and inspect canonical match records.\n- **Player Analytics:** limited StatsBomb open-data coverage; not yet a complete player database.\n- **Weather & Stadium:** source coverage must be expanded before analytical claims.\n- **Live Match Center:** live provider integration is not connected.")
+    st.markdown("- **Match Predictor:** existing saved models; no retraining.\n- **Team Intelligence:** historical team performance, form and head-to-head.\n- **Data Explorer:** filter and inspect canonical match records.\n- **Player Analytics:** limited StatsBomb open-data coverage; not yet a complete player database.\n- **Weather & Stadium:** separate ERA5 research subset documents 428 matches across 49 stadiums; descriptive only.\n- **Live Match Center:** live provider integration is not connected.")
 
 elif page == "Match Predictor":
     st.switch_page("pages/1_Match_Predictor.py")
