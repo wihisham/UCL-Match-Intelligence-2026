@@ -1,0 +1,41 @@
+name: Dashboard QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "10_Streamlit_Dashboard/**"
+      - "tests/**"
+      - ".github/workflows/dashboard-qa.yml"
+  pull_request:
+    paths:
+      - "10_Streamlit_Dashboard/**"
+      - "tests/**"
+      - ".github/workflows/dashboard-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prediction-smoke-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: 10_Streamlit_Dashboard/requirements.txt
+
+      - name: Install dashboard dependencies and test runner
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r 10_Streamlit_Dashboard/requirements.txt pytest
+
+      - name: Run dashboard and prediction QA tests
+        run: python -m pytest -q tests/test_dashboard_prediction.py
