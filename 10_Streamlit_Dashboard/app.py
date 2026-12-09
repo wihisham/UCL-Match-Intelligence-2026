@@ -42,6 +42,10 @@ st.sidebar.caption("UCL Match Intelligence 2026")
 st.sidebar.caption("Historical coverage: 2010/11–2025/26")
 st.sidebar.caption("2026/27: Provisional layer")
 
+st.sidebar.divider()
+st.sidebar.caption("Project Author")
+st.sidebar.markdown("**Washiul Istiak Hisham**  \nEEE, Bangladesh University of Engineering and Technology (BUET)")
+
 # ------------------------------------------------------------
 # OVERVIEW
 # ------------------------------------------------------------
