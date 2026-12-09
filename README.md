@@ -52,27 +52,35 @@ Coverage differs by source. Supplementary player and weather figures do not impl
 
 ## Research visualizations
 
-The figures below are generated from the committed EDA and evaluation summaries. They are descriptive views of the historical dataset and retrospective test results.
+The following figures are the **original PNG outputs embedded in the committed Google Colab research notebook**, exported directly from the notebook rather than redrawn. They summarize historical EDA; they are not live or upcoming-match forecasts.
 
-### Historical match outcomes
+### Historical competition and scoring patterns
 
-![Historical match outcome distribution](assets/figures/match_outcome_distribution.svg)
+![Matches by season](assets/figures/notebook/01_matches_by_season.png)
 
-### Chronological evaluation split
+![Average goals per match by season](assets/figures/notebook/02_average_goals_by_season.png)
+
+![Regulation-time match result distribution](assets/figures/notebook/03_match_result_distribution.png)
+
+![UCL scoreline frequency matrix](assets/figures/notebook/09_ucl_scoreline_frequency_matrix.png)
+
+### Retrospective model evaluation
 
 ![Chronological train validation test split](assets/figures/chronological_split.svg)
 
-### Test-set class-wise performance
-
 ![Class-wise F1 scores](assets/figures/classwise_f1.svg)
 
-The draw-class F1 score is notably weak (0.07), so the overall accuracy should not be read as balanced performance across all three outcomes.
+The draw-class F1 score is notably weak (0.07), so overall accuracy should not be read as balanced performance across all three outcomes.
 
-### Weather data coverage
+### Weather and stadium research
 
-![Weather data coverage](assets/figures/weather_coverage.svg)
+![Weather temperature distribution](assets/figures/notebook/15_weather_temperature_distribution.png)
 
-Weather is a separate descriptive subset (428 of 2,122 matches) and is not used as a pre-match model feature.
+![Weather variable correlation matrix](assets/figures/notebook/23_weather_correlation_matrix.png)
+
+![Mean goals by temperature category](assets/figures/notebook/27_mean_goals_by_temperature_category.png)
+
+Weather is a separate descriptive subset (428 of 2,122 matches). Its nearest-hourly observations are not consistently pre-kickoff, so these charts are not evidence of causal effects and weather is excluded from the pre-match model.
 
 
 ## Research modules
@@ -144,7 +152,7 @@ UCL-Match-Intelligence-2026/
 │   ├── models/
 │   ├── pages/
 │   └── utils/
-├── assets/
+├── assets/\n│   └── figures/notebook/  # Original Colab PNG figures
 ├── tests/
 ├── .github/workflows/
 ├── README.md
