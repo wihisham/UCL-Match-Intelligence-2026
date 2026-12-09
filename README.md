@@ -33,7 +33,7 @@ Bangladesh University of Engineering and Technology (BUET)
 
 UCL Match Intelligence 2026 is a football data research project built around UEFA Champions League historical records. It combines source reconciliation, a canonical match dataset, exploratory analysis, pre-match team-form features, chronological machine-learning evaluation and a Streamlit dashboard.
 
-The project is designed as a transparent and reproducible research prototype. The dashboard's Upcoming Fixture Intelligence module accepts a manually entered future match-up and compares both teams using historical UCL evidence only. Any W/D/L percentages shown in this context are descriptive frequencies calculated from completed historical matches, not estimates of the upcoming fixture's chances. The dashboard does not provide a predicted winner, upcoming-match W/D/L probabilities or score forecasts.
+The project is designed as a transparent and reproducible research prototype. The dashboard's Upcoming Fixture Intelligence module accepts a manually entered future match-up and compares both teams using historical UCL evidence only. The page displays historical W/D/L counts only; it does not calculate outcome percentages or estimates for the upcoming fixture. The dashboard does not provide a predicted winner, upcoming-match W/D/L probabilities or score forecasts.
 
 ## Project at a glance
 
@@ -77,8 +77,6 @@ The draw-class F1 score is notably weak (0.07), so overall accuracy should not b
 ![Weather temperature distribution](assets/figures/notebook/15_weather_temperature_distribution.png)
 
 ![Weather variable correlation matrix](assets/figures/notebook/23_weather_correlation_matrix.png)
-
-![Mean goals by temperature category](assets/figures/notebook/27_mean_goals_by_temperature_category.png)
 
 Weather is a separate descriptive subset (428 of 2,122 matches). Its nearest-hourly observations are not consistently pre-kickoff, so these charts are not evidence of causal effects and weather is excluded from the pre-match model.
 
