@@ -101,7 +101,7 @@ Planned dashboard areas:
 - Weather and Stadium
 - Data Explorer
 
-**Deployment status:** Streamlit Community Cloud setup is in progress. A public, continuously available deployment is not claimed here. Live scores also depend on a separately supported data provider, its coverage and licensing terms.
+**Deployment:** The Streamlit Community Cloud app is configured at https://ucl-match-intelligence-2026-hsz3vpyadkg8x67zdzr26f.streamlit.app/. Hosting availability and the latest runtime build must be checked on the live service. Live scores still require a verified provider, coverage review and licensing.
 
 ## Repository Structure
 
@@ -146,7 +146,7 @@ Raw source snapshots, API caches and some intermediate artifacts are not include
 ## Important Limitations
 
 - Player event analysis is limited to nine StatsBomb UCL finals; it is not full-season player coverage.
-- Weather enrichment covers 428 of 2,122 canonical matches.
+- Weather enrichment covers 428 of 2,122 canonical matches (20.17%), across 49 stadiums and seasons 2010/11–2021/22; it is a separate descriptive research subset.
 - Stadium metadata and capacity information are incomplete.
 - ERA5 weather values are reanalysis estimates, not direct measurements inside each stadium.
 - The final test set is heavily concentrated in the newer league-phase format.
