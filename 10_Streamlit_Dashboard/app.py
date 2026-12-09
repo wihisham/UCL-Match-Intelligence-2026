@@ -183,8 +183,32 @@ elif page == "Data Explorer":
 
 elif page == "Player Analytics":
     st.title("👤 Player Analytics")
-    st.warning("Coverage limitation: the current StatsBomb audit documents sparse UCL coverage, with one indexed match per listed season in the audited sample. This is not a complete player-performance dataset.")
-    st.info("Player-level charts are withheld until event and lineup files are ingested, linked to canonical matches, and audited. No player statistics are fabricated.")
+    st.caption("StatsBomb Open Data coverage inventory; not full UCL-season player coverage.")
+    coverage_path = APP_DIR / "data" / "statsbomb_ucl_finals_coverage.csv"
+    if coverage_path.exists():
+        player_coverage = pd.read_csv(coverage_path)
+        c1, c2, c3 = st.columns(3)
+        c1.metric("UCL finals with event + lineup files", len(player_coverage))
+        c2.metric("Coverage window", "2010–2019")
+        c3.metric("360 data in audited sample", "0")
+        st.subheader("Available match-level coverage")
+        st.dataframe(
+            player_coverage[["date", "season", "home_team", "away_team",
+                             "home_score", "away_score", "stadium"]],
+            use_container_width=True,
+            hide_index=True
+        )
+        st.download_button(
+            "Download coverage inventory",
+            data=player_coverage.to_csv(index=False).encode("utf-8"),
+            file_name="statsbomb_ucl_finals_coverage.csv",
+            mime="text/csv"
+        )
+    else:
+        st.warning("The StatsBomb match-level coverage inventory is not available in this deployment.")
+    st.warning("Interpretation: the audit confirms event and lineup files for these nine finals only. It does not establish complete player coverage across UCL seasons, and the 360 dataset has no records in the audited sample.")
+    st.info("Player-level performance charts are withheld until the underlying event and lineup JSON files are ingested, linked to canonical match IDs, and validated. The coverage inventory is not itself player-performance data; no player statistics are fabricated.")
+    st.caption("Audit source: 09_Documentation/statsbomb_match_level_audit.csv and 09_Documentation/statsbomb_coverage_audit.csv")
 
 elif page == "Weather & Stadium":
     st.title("🌦️ Weather & Stadium Intelligence")
