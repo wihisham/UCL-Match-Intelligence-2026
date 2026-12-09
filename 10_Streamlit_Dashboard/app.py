@@ -43,6 +43,10 @@ st.sidebar.caption("Historical coverage: 2010/11–2025/26")
 st.sidebar.caption("2026/27: Provisional layer")
 
 st.sidebar.divider()
+author_photo = PROJECT_ROOT / "assets" / "washiul-istiak-hisham.jpg"
+if author_photo.exists():
+    st.sidebar.image(str(author_photo), width=140)
+
 st.sidebar.caption("Project Author")
 st.sidebar.markdown("**Washiul Istiak Hisham**  \nEEE, Bangladesh University of Engineering and Technology (BUET)")
 
