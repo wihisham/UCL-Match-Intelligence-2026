@@ -105,3 +105,29 @@ def test_feature_builder_excludes_selected_and_later_matches():
         ],
     )
     assert features.loc[0, "home_team_matches"] == 1
+
+
+def test_historical_predictor_runs_and_displays_three_outcome_percentages():
+    from streamlit.testing.v1 import AppTest
+
+    page = DASHBOARD_DIR / "pages" / "1_Match_Predictor.py"
+    app = AppTest.from_file(str(page), default_timeout=45).run()
+    assert len(app.exception) == 0
+
+    run_button = next(
+        item for item in app.button
+        if item.label == "Run historical model prediction"
+    )
+    run_button.click().run()
+    assert len(app.exception) == 0
+
+    metrics = {item.label: item.value for item in app.metric}
+    expected = {"Home win", "Draw", "Away win"}
+    assert expected.issubset(metrics), f"Missing probability metrics: {metrics}"
+
+    percentages = [
+        float(str(metrics[label]).replace("%", "").strip())
+        for label in ("Home win", "Draw", "Away win")
+    ]
+    assert all(0.0 <= value <= 100.0 for value in percentages)
+    assert abs(sum(percentages) - 100.0) <= 0.2
