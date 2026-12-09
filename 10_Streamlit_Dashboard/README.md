@@ -1,6 +1,6 @@
 # UCL Match Intelligence 2026 — Streamlit Dashboard
 
-A Streamlit interface for historical UEFA Champions League analytics and research-model demonstrations.
+A Streamlit interface for UEFA Champions League historical analytics and upcoming-fixture team intelligence.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ streamlit run 10_Streamlit_Dashboard/app.py
 ## Modules
 
 - **Overview:** historical dataset summary and recent results.
-- **Match Predictor:** manually select a historical season, teams and past match date; run saved ML models and compare with the recorded result.
+- **Upcoming Fixture Intelligence:** manually enter a future fixture date and select home/away teams; compare overall UCL records, last-five form, venue-specific records and previous head-to-head meetings using historical matches before kickoff.
 - **Team Intelligence:** historical W/D/L, points, goals for/against, season breakdown, recent form and head-to-head.
 - **Data Explorer:** filters canonical match records and exports filtered rows as CSV.
 - **Player Analytics:** event-derived metrics from 334 player-match records and 34,825 events across nine UCL finals (2010–2019). This is not full-season player coverage; shootout shots/goals are excluded.
