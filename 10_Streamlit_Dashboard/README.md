@@ -96,3 +96,19 @@ A GitHub push may trigger a cloud rebuild, but successful deployment must be con
 ## Attribution
 
 Player-event analysis is based on StatsBomb Open Data. Public research outputs must credit StatsBomb and follow its current logo/attribution requirements. See the root `DATA_SOURCES_AND_LICENSES.md`.
+
+
+## 2026/27 season fixture prediction
+
+The Match Predictor now includes a preloaded fixture snapshot for all 144 2026/27 league-phase matches (36 teams, eight matchdays): 99 completed results and 45 fixtures still marked scheduled in the 9 December 2026 snapshot.
+
+- Select a scheduled fixture from the dropdown; no team or date entry is needed.
+- Run the saved models for one fixture or generate a batch table for all scheduled fixtures.
+- Export the batch predictions as CSV.
+- Completed 2026/27 league-phase results are added to a temporary prediction-history frame so later fixtures can use current-season UCL form. The canonical historical dataset, model-training dataset and saved model artifacts remain unchanged.
+- A fixture's own result and every later-dated result are excluded from its feature row.
+- Teams with no prior UCL history receive explicit zero-history features rather than missing values.
+- The current snapshot is a manually versioned UEFA schedule/results extract checked on 9 December 2026. It is not a live auto-updating feed. Update the fixture CSV as new results and schedule changes are confirmed.
+- Only the league phase is preloaded. Qualifying rounds and future knockout pairings are outside this file; knockout fixtures can be added after the relevant draw.
+
+Fixture source: UEFA's official 2026/27 league-phase fixtures and results page.
