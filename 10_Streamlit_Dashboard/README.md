@@ -15,7 +15,7 @@ streamlit run 10_Streamlit_Dashboard/app.py
 - **Match Predictor:** builds the saved model's 48 pre-match features from completed UCL history and loads existing serialized models. It does not retrain or overwrite them.
 - **Team Intelligence:** historical W/D/L, points, goals for/against, season breakdown, recent form and head-to-head.
 - **Data Explorer:** filters canonical match records and exports the filtered rows as CSV.
-- **Player Analytics:** displays the audited inventory of nine UCL finals (2010–2019) with event and lineup files. The audited sample contains no 360 data. Player metrics remain withheld until the underlying event/lineup JSON is ingested and validated.
+- **Player Analytics:** displays event-derived player leaderboards and match-level metrics from 334 lineup player records and 34,825 events across nine UCL finals (2010–2019). Shootout shots/goals are excluded. This is not full-season coverage; no 360 data was found.
 - **Weather & Stadium:** reports the separately audited weather subset (428 matches, 49 stadiums, 2010/11–2021/22). This is descriptive ERA5 reanalysis, not direct stadium-sensor data, and is not used in prediction.
 - **Live Match Center:** disabled until a verified live-data provider and its coverage/licensing are established.
 
@@ -35,7 +35,7 @@ The research report documents 428 weather-enriched matches (20.17% of 2,122 cano
 - Season-opening match date is an input because `season_elapsed_days` is measured from the first UCL match of that season.
 - Historical model evaluation does not by itself establish live forecasting performance.
 - Draw prediction is weak, and total-goals prediction uses a Dummy Mean baseline.
-- Player-event coverage is incomplete; no missing player statistics are fabricated.
+- Player-event coverage is limited to nine finals; no missing player statistics are fabricated. See the ingestion audit in 09_Documentation.
 - Live fixtures/scores are not connected to a verified provider.
 - Predictions are estimates, not guaranteed scores.
 
