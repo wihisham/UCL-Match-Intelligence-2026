@@ -33,7 +33,7 @@ Bangladesh University of Engineering and Technology (BUET)
 
 UCL Match Intelligence 2026 is a football data research project built around UEFA Champions League historical records. It combines source reconciliation, a canonical match dataset, exploratory analysis, pre-match team-form features, chronological machine-learning evaluation and a Streamlit dashboard.
 
-The project is designed as a transparent and reproducible research prototype. The dashboard's Match Predictor is restricted to **historical match testing**. It does not load upcoming fixtures or provide live forecasts.
+The project is designed as a transparent and reproducible research prototype. The dashboard's Upcoming Fixture Intelligence module accepts a manually entered future match-up and compares both teams using historical UCL evidence only. It does not provide winner calls, W/D/L probabilities or score forecasts.
 
 ## Project at a glance
 
@@ -87,7 +87,7 @@ Weather is a separate descriptive subset (428 of 2,122 matches). Its nearest-hou
 
 - **Historical Match Intelligence:** Results, score patterns, season trends and source-reconciled match records.
 - **Team Analytics:** Historical team performance, recent UCL form and head-to-head summaries.
-- **Historical Match Predictor:** Saved model inference on a user-selected past date, with outcome probabilities, goal estimates and actual-result comparison where an exact fixture exists.
+- **Upcoming Fixture Intelligence:** Manual future fixture input with historical team form, overall and venue-specific records, and head-to-head comparisons.
 - **Player Analytics:** Event-derived metrics from nine StatsBomb UCL finals only.
 - **Weather & Stadium Research:** Descriptive ERA5 weather enrichment and venue metadata.
 - **Data Explorer:** Filter and export canonical historical match records.
@@ -132,7 +132,7 @@ The result classifier has weak draw recognition (draw F1: 0.07). The goal models
 
 **Streamlit app:** https://ucl-match-intelligence-2026-hsz3vpyadkg8x67zdzr26f.streamlit.app/
 
-The dashboard contains Overview, Match Predictor, Team Intelligence, Player Analytics, Weather & Stadium, Data Explorer and a disabled Live Match Center. The Match Predictor is a historical research interface: select a completed season, two teams and a past date. It displays the saved classifier's three outcome probabilities, the two Poisson goal estimates and the constant total-goals Dummy Mean benchmark with an explicit baseline label. When an exact historical fixture is present, it also compares the outcome with the recorded regulation-time result.
+The dashboard contains Overview, Upcoming Fixture Intelligence, Team Intelligence, Player Analytics, Weather & Stadium, Data Explorer and a disabled Live Match Center. Upcoming Fixture Intelligence accepts a manually selected future date and two teams, then displays each team's overall UCL record, last-five UCL form, venue-specific record and previous head-to-head meetings using only canonical matches before the fixture date. It does not produce a winner call, W/D/L probabilities or score forecasts. The saved ML models remain part of the historical research and evaluation archive, not this upcoming-fixture interface.
 
 The hosted app must be checked after each deployment rebuild. A passing GitHub Actions run verifies the automated test suite, but does not by itself certify the hosted browser session or deployment availability.
 
