@@ -44,14 +44,14 @@ def _summarize(history: pd.DataFrame, prefix: str) -> dict:
     recent = history.tail(5)
     result[f"{prefix}_last5_matches"] = int(len(recent))
 
-    if len(recent):
-        for metric in ("points", "wins", "draws", "losses",
-                       "goals_for", "goals_against", "goal_difference"):
-            result[f"{prefix}_last5_{metric}"] = float(recent[metric].sum())
-    else:
-        for metric in ("points", "wins", "draws", "losses",
-                       "goals_for", "goals_against", "goal_difference"):
-            result[f"{prefix}_last5_{metric}"] = np.nan
+    metrics = ("points", "wins", "draws", "losses",
+               "goals_for", "goals_against", "goal_difference")
+    for metric in metrics:
+        # A team/venue with no prior UCL record receives zero-history features,
+        # not NaN. This is explicit absence of prior competition data.
+        result[f"{prefix}_last5_{metric}"] = (
+            float(recent[metric].sum()) if len(recent) else 0.0
+        )
 
     result[f"{prefix}_cumulative_points"] = float(history["points"].sum())
     result[f"{prefix}_cumulative_goal_difference"] = float(
@@ -73,7 +73,7 @@ def build_fixture_features(
     season_start_date,
     feature_names: list[str],
 ) -> pd.DataFrame:
-    """Build strictly pre-kickoff UCL features using historical canonical matches."""
+    """Build strictly pre-kickoff UCL features using available historical results."""
     kickoff = pd.Timestamp(kickoff_date).normalize()
     season_start = pd.Timestamp(season_start_date).normalize()
 
@@ -97,6 +97,7 @@ def build_fixture_features(
 
     df["match_date"] = pd.to_datetime(df["match_date"], errors="coerce")
     df = df.dropna(subset=["match_date"])
+    # Strictly exclude the selected fixture and every later match.
     df = df[df["match_date"] < kickoff].copy()
 
     home_history = _team_history(df, home_team_id, kickoff)
