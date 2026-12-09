@@ -51,7 +51,7 @@ Coverage varies by source. These figures do not imply complete player, stadium o
 - **Match Intelligence:** Historical results, score patterns and competition trends.
 - **Team Analytics:** Pre-match rolling form and team-level performance features.
 - **Match Prediction:** Outcome probabilities and expected-goal estimates from evaluated machine-learning models.
-- **Player Analytics:** Supplementary event-based analysis from available StatsBomb UCL finals.
+- **Player Analytics:** A documented inventory of nine StatsBomb UCL finals (2010–2019) with event and lineup files; not full-season player coverage.
 - **Stadium and Weather:** Venue metadata and ERA5 historical weather enrichment.
 - **Data Explorer:** Curated datasets, documentation and reproducibility checks.
 
@@ -145,7 +145,7 @@ Raw source snapshots, API caches and some intermediate artifacts are not include
 
 ## Important Limitations
 
-- Player event analysis is limited to nine StatsBomb UCL finals; it is not full-season player coverage.
+- Player event/lineup coverage is limited to nine StatsBomb UCL finals (2010–2019); the audited sample contains no 360 data. This is not full-season player coverage. See `09_Documentation/PLAYER_DATA_COVERAGE_AUDIT_2026-12-09.md`.
 - Weather enrichment covers 428 of 2,122 canonical matches (20.17%), across 49 stadiums and seasons 2010/11–2021/22; it is a separate descriptive research subset.
 - Stadium metadata and capacity information are incomplete.
 - ERA5 weather values are reanalysis estimates, not direct measurements inside each stadium.
