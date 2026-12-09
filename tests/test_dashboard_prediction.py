@@ -122,8 +122,12 @@ def test_historical_predictor_runs_and_displays_three_outcome_percentages():
     assert len(app.exception) == 0
 
     metrics = {item.label: item.value for item in app.metric}
-    expected = {"Home win", "Draw", "Away win"}
-    assert expected.issubset(metrics), f"Missing probability metrics: {metrics}"
+    expected = {
+        "Home win", "Draw", "Away win",
+        "Home goals estimate", "Away goals estimate",
+        "Total-goals baseline (mean)",
+    }
+    assert expected.issubset(metrics), f"Missing prediction metrics: {metrics}"
 
     percentages = [
         float(str(metrics[label]).replace("%", "").strip())
@@ -131,3 +135,12 @@ def test_historical_predictor_runs_and_displays_three_outcome_percentages():
     ]
     assert all(0.0 <= value <= 100.0 for value in percentages)
     assert abs(sum(percentages) - 100.0) <= 0.2
+
+    goal_values = [
+        float(str(metrics[label]).replace(",", ""))
+        for label in (
+            "Home goals estimate", "Away goals estimate",
+            "Total-goals baseline (mean)",
+        )
+    ]
+    assert all(value >= 0.0 and value < float("inf") for value in goal_values)
