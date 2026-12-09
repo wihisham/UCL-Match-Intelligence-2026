@@ -60,6 +60,11 @@ def _summarize(history: pd.DataFrame, prefix: str) -> dict:
     return result
 
 
+def _ucl_season_year(value: pd.Timestamp) -> int:
+    """Return the starting year for a July-to-June UCL season."""
+    return value.year if value.month >= 7 else value.year - 1
+
+
 def build_fixture_features(
     canonical: pd.DataFrame,
     home_team_id: str,
@@ -74,6 +79,10 @@ def build_fixture_features(
 
     if kickoff <= season_start:
         raise ValueError("Kickoff date must be after the season start anchor date.")
+    if _ucl_season_year(kickoff) != _ucl_season_year(season_start):
+        raise ValueError(
+            "Season anchor and fixture date must belong to the same UCL season."
+        )
     if str(home_team_id) == str(away_team_id):
         raise ValueError("Home and away teams must be different.")
 
@@ -100,7 +109,7 @@ def build_fixture_features(
         away_history["away_team_id"].astype(str) == str(away_team_id)
     ]
 
-    season_year = kickoff.year if kickoff.month >= 7 else kickoff.year - 1
+    season_year = _ucl_season_year(kickoff)
     season_label = f"{season_year}-{str(season_year + 1)[-2:]}"
 
     features = {
