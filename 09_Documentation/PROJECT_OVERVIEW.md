@@ -8,7 +8,7 @@ A reproducible UEFA Champions League historical analytics and machine-learning p
 - Model dataset: 2,122 rows with 48 pre-match predictors and four targets.
 - 2026/27 provisional data: maintained separately; excluded from canonical model training.
 - Stadium/weather research subset: 428 matches, 49 stadiums, 2010/11–2021/22 (20.17% of canonical matches).
-- Player event/lineup inventory: nine StatsBomb UCL finals from 2010–2019; no 360 data in the audited sample. Underlying event/lineup JSON is not yet integrated into dashboard player metrics.
+- Player metrics: event-derived appearance records for 334 player-match entries from nine StatsBomb UCL finals (2010–2019), using 34,825 source events. Penalty-shootout shots/goals are excluded; no 360 data in the audited sample.
 
 ## Objectives and Current Implementation
 | Module | Current state |
@@ -17,7 +17,7 @@ A reproducible UEFA Champions League historical analytics and machine-learning p
 | Home/away goal prediction | Saved Poisson Regression pipelines |
 | Total-goals prediction | Dummy Mean baseline; not a match-specific learned model |
 | Team analytics | Historical W/D/L, points, goals, form and head-to-head dashboard |
-| Player analytics | Nine-final coverage inventory exposed; player metrics withheld pending event/lineup ingestion and validation |
+| Player analytics | Limited-sample player leaderboard and match-level metrics from nine finals; not full-season coverage |
 | Stadium/weather | Separate descriptive research completed for 428 matches; not used by prediction models |
 | Live Match Center | No verified live data provider connected |
 | Data Explorer | Canonical match filtering and CSV export |
@@ -50,7 +50,7 @@ The weather research report is available at `08_Research_Report/WEATHER_AND_STAD
 
 ## Dashboard
 Streamlit application entrypoint: `10_Streamlit_Dashboard/app.py`.
-Modules include Overview, Match Predictor, Team Intelligence, Player Analytics, Weather & Stadium, Live Match Center and Data Explorer. Player analytics and live data remain explicitly coverage/provider limited.
+Modules include Overview, Match Predictor, Team Intelligence, Player Analytics, Weather & Stadium, Live Match Center and Data Explorer. Player analytics remains explicitly sample-limited; live data remains provider-limited.
 
 Configured Streamlit Community Cloud URL:
 https://ucl-match-intelligence-2026-hsz3vpyadkg8x67zdzr26f.streamlit.app/
