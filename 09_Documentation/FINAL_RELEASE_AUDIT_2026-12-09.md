@@ -3,7 +3,8 @@
 **Audit date:** 9 December 2026  
 **Repository:** `wihisham/UCL-Match-Intelligence-2026`  
 **Branch:** `main`  
-**Latest audited code commit:** `e99f8e2192985d4a69cd7fef7652df1a0bfec738`  
+**Latest release commit:** `0a454075468aa005b3a450bf28122b9b0ecb6364`  
+**Dashboard source commit:** `e65d5e8ad99ff8e8ea7403f8fd8e52c16497c14a`  
 **Scope:** canonical data package, model registry and artifacts, dashboard source, historical predictor, automated tests, README and research documentation.
 
 ## 1. Release summary
@@ -45,7 +46,7 @@ Draw recognition is weak (draw F1 0.07). The total-goals estimator is a constant
 ## 4. Dashboard source review
 
 - **Overview:** loads canonical historical match data and reports aggregate coverage.
-- **Match Predictor:** supports past-date feature generation and saved-model inference; it shows Home Win / Draw / Away Win probabilities and home/away goal estimates.
+- **Match Predictor:** supports past-date feature generation and saved-model inference; it shows Home Win / Draw / Away Win probabilities, home/away goal estimates and a clearly labelled constant total-goals baseline.
 - **Team Intelligence:** reports historical W/D/L, points, goals and head-to-head summaries using regulation-time scores.
 - **Player Analytics:** exposes event-derived data from nine StatsBomb finals and explicitly warns about sample limitations.
 - **Weather & Stadium:** reports the 428-match, 49-stadium ERA5 subset as descriptive research, not a predictive feature source.
@@ -58,17 +59,17 @@ The UI and source review do not certify every interaction in a hosted browser. T
 
 Workflow: `.github/workflows/dashboard-qa.yml`  
 Test file: `tests/test_dashboard_prediction.py`  
-Latest verified run: [Dashboard QA run #24](https://github.com/wihisham/UCL-Match-Intelligence-2026/actions/runs/48289177096)  
-Commit tested: `e99f8e2192985d4a69cd7fef7652df1a0bfec738`
+Latest verified run: [Dashboard QA run #26](https://github.com/wihisham/UCL-Match-Intelligence-2026/actions/runs/48289748231)  
+Commit tested: `0a454075468aa005b3a450bf28122b9b0ecb6364`
 
-**PASS — 4 tests passed in 3.47 seconds on Python 3.12.**
+**PASS — 4 tests passed in 3.69 seconds on Python 3.12.**
 
 The current test suite checks:
 
 1. Rendering the six non-predictor dashboard modules without Streamlit exceptions.
 2. Rendering the historical Match Predictor and checking its historical-only controls.
 3. Strict exclusion of selected-date and later matches in the feature builder.
-4. Running the historical predictor and checking that the three outcome percentages are finite, within range and sum to approximately 100%.
+4. Running the historical predictor and checking that the three outcome percentages are finite, within range and sum to approximately 100%; home/away goal estimates and the total-goals baseline are present and non-negative.
 
 The automated test command is:
 
@@ -116,7 +117,7 @@ The latest GitHub Actions run confirms the automated test suite, but the followi
 | Historical feature cutoff | PASS |
 | Historical predictor AppTest | PASS |
 | Dashboard module AppTest | PASS |
-| Latest GitHub Actions QA | PASS — 4 tests |
+| Latest GitHub Actions QA | PASS — 4 tests (run #26) |
 | Hosted Streamlit rebuild | Pending external confirmation |
 | Hosted browser QA | Pending external confirmation |
 | Full production certification | Not claimed |
