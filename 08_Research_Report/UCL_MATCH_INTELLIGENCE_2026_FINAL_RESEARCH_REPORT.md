@@ -4,7 +4,7 @@
 **Author:** Washiul Istiak Hisham  
 **Affiliation:** Department of Electrical and Electronic Engineering, Bangladesh University of Engineering and Technology (BUET)  
 **Project status:** Research prototype and historical analytics platform  
-**Report version:** 1.0  
+**Report version:** 1.1  
 **Evidence cut-off:** 9 December 2026
 
 ---
@@ -239,16 +239,18 @@ The 2023/24 result is based on only five matches and is not statistically repres
 The Streamlit dashboard includes:
 
 - Overview and historical match summaries;
-- Match Predictor using the four saved artifacts;
+- Match Predictor for manual historical match testing;
 - Team Intelligence with historical performance and head-to-head views;
 - Player Analytics for the nine-final StatsBomb sample;
 - Weather & Stadium coverage and methodology notes;
 - Data Explorer with filters and CSV export;
 - Live Match Center, intentionally disabled until a verified provider and permitted data access are established.
 
-The predictor loads saved model artifacts and does not retrain them. The final polish pass corrected machine-specific Google Drive paths in the reusable model registry and hardened the model loader to resolve artifacts relative to the dashboard's local `models` directory. It also validates the registered feature count and feature order when the estimator exposes that metadata.
+The Match Predictor is deliberately restricted to completed historical dates. It does not load upcoming fixtures or present live forecasts. It constructs a 48-feature row from canonical records dated strictly before the selected date, then loads the saved Logistic Regression and Poisson artifacts without retraining. The interface displays the three historical class probabilities and home/away goal estimates. The total-goals estimator is a Dummy Mean baseline and is not treated as a fixture-specific learned model.
 
-A source-code change does not itself prove that the hosted Streamlit application has rebuilt successfully. The live deployment and interactive browser behavior must be checked after the commit-triggered rebuild.
+The final release pass corrected machine-specific Google Drive paths in the reusable model registry and hardened the model loader to resolve artifacts relative to the dashboard's local `models` directory. It also validates registered feature counts and feature order when estimator metadata is available. The saved model artifacts were not retrained or replaced during this documentation and dashboard polish pass.
+
+GitHub Actions run #24 completed successfully on 9 December 2026: **4 tests passed in 3.47 seconds** on Python 3.12. This verifies the current automated test suite and Streamlit AppTest paths. It does not certify the hosted Streamlit rebuild or every real-browser interaction; those checks remain separate release tasks.
 
 ---
 
@@ -326,4 +328,4 @@ The saved estimator metadata records scikit-learn 1.6.1 and joblib 1.6.0. Reprod
 
 ## Research Integrity Statement
 
-All numerical results in this report are transcribed from the project's committed evaluation and EDA artifacts available at the stated evidence cut-off. This report does not claim that the entire notebook or deployed dashboard was freshly re-executed during this documentation pass. Runtime, browser and hosted-deployment checks are separately identified in the final release audit. No missing data, model metric or external validation result has been fabricated.
+All numerical results in this report are transcribed from the project's committed evaluation and EDA artifacts available at the stated evidence cut-off. The current source-level dashboard QA was executed through GitHub Actions run #24, which passed four tests in 3.47 seconds on Python 3.12. This does not mean the entire research notebook or hosted dashboard was freshly re-executed. Hosted rebuild and real-browser checks remain separately identified in the final release audit. No missing data, model metric or external validation result has been fabricated.
