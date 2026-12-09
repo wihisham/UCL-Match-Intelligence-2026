@@ -79,6 +79,10 @@ This dataset is a limited final-match sample. It is not full-season UCL player c
 
 The separate weather/stadium research subset contains **428 matches**, **49 stadiums** and **12 seasons (2010/11–2021/22)**, representing 20.17% of the canonical match dataset. Weather variables are based on ERA5 hourly reanalysis. These are gridded reanalysis estimates, not measurements from sensors inside each stadium. The nearest hourly observation was within 30 minutes of kickoff for all 428 records, but it was not consistently before kickoff. Accordingly, this subset is descriptive and is excluded from the current pre-match prediction models. ERA5 product documentation describes its hourly atmospheric variables and data characteristics [3].
 
+![Weather data coverage](../assets/figures/weather_coverage.svg)
+
+*Figure 5. Weather-enriched and non-enriched matches within the canonical dataset.*
+
 ### 2.5 Data governance
 
 The project preserves missingness, source identifiers and raw score strings. Source-specific licensing and attribution requirements differ. The repository's `DATA_SOURCES_AND_LICENSES.md` is the controlling project note for redistribution cautions. In particular, StatsBomb attribution requirements, Open-Meteo CC BY 4.0 attribution, and ODbL obligations for the stadium database must be respected. The presence of derived files in the repository does not grant a blanket licence to third-party source data.
@@ -130,6 +134,10 @@ The average home-goal advantage was approximately 0.396 goals per match. Home te
 
 The most frequent total-goal outcomes were two goals (490 matches; 23.09%) and three goals (475 matches; 22.38%). Four-goal matches accounted for 350 matches (16.49%). Matches with zero or one goal together accounted for 407 matches (19.18%). Very high-scoring matches were uncommon in the dataset.
 
+![Historical match outcome distribution](../assets/figures/match_outcome_distribution.svg)
+
+*Figure 1. Regulation-time result distribution across the 2,122-match canonical dataset.*
+
 ### 4.3 Season trends
 
 Average goals per match varied across seasons. The EDA table records 2.84 goals per match in 2010/11, 3.21 in 2017/18, 3.21 in 2019/20, 3.27 in 2024/25 and 3.44 in 2025/26. These differences are descriptive and should not be interpreted as causal effects of competition format. Changes in the number and type of matches, source coverage, and season composition may influence comparisons.
@@ -172,6 +180,10 @@ The 2,122-match modelling dataset was partitioned chronologically:
 | **Total** | **2,122** | **100%** |
 
 The final test set was reserved from model fitting and model selection according to the model metadata. The split strategy is preferable to random splitting for this temporal prediction task because it tests performance on later matches rather than mixing future and past records.
+
+![Chronological data partition](../assets/figures/chronological_split.svg)
+
+*Figure 2. Chronological train, validation and test partition sizes.*
 
 ### 6.2 Selected estimators
 
@@ -216,11 +228,19 @@ The classifier achieved 54.57% accuracy on the chronological test set. Macro F1 
 
 The validation macro F1 was 0.4779, so performance declined on the final test set. The result model therefore has a meaningful weakness in draw recognition and should not be described as a high-accuracy match predictor.
 
+![Class-wise F1 scores](../assets/figures/classwise_f1.svg)
+
+*Figure 3. Test-set F1 by outcome class. Draw recognition is substantially weaker than home-win and away-win classification.*
+
 ### 7.3 Goal-estimation interpretation
 
 The home-goal Poisson model achieved MAE 1.2105 and R² 0.0478. The away-goal model achieved MAE 1.0334 and R² 0.0960. These R² values indicate limited explanatory power, even though the goal models produce non-negative expected-goal estimates.
 
 The total-goals Dummy Mean model achieved negative test R² (-0.0396). This is evidence that the baseline does not explain match-specific total-goal variation and should remain clearly labelled as a baseline rather than a learned forecasting model.
+
+![Goal estimation test MAE](../assets/figures/goal_model_mae.svg)
+
+*Figure 4. Mean absolute error for the two Poisson goal models and the total-goals Dummy Mean baseline. Lower values indicate smaller absolute errors; the baseline is not match-specific.*
 
 ### 7.4 Season-wise test results
 
