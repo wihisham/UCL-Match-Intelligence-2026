@@ -2,7 +2,7 @@
     "project": "UCL Match Intelligence 2026",
     "models": {
         "match_result": {
-            "file": "/content/drive/MyDrive/UCL_Match_Intelligence_2026/05_ML_Models/serialized_models/match_result_logistic_regression_c10.joblib",
+            "file": "match_result_logistic_regression_c10.joblib",
             "loaded": true,
             "class": "Pipeline",
             "n_features": 48,
@@ -59,7 +59,7 @@
             "feature_schema_available": true
         },
         "home_goals": {
-            "file": "/content/drive/MyDrive/UCL_Match_Intelligence_2026/05_ML_Models/serialized_models/home_goals_poisson_regression.joblib",
+            "file": "home_goals_poisson_regression.joblib",
             "loaded": true,
             "class": "Pipeline",
             "n_features": 48,
@@ -116,7 +116,7 @@
             "feature_schema_available": true
         },
         "away_goals": {
-            "file": "/content/drive/MyDrive/UCL_Match_Intelligence_2026/05_ML_Models/serialized_models/away_goals_poisson_regression.joblib",
+            "file": "away_goals_poisson_regression.joblib",
             "loaded": true,
             "class": "Pipeline",
             "n_features": 48,
@@ -173,7 +173,7 @@
             "feature_schema_available": true
         },
         "total_goals": {
-            "file": "/content/drive/MyDrive/UCL_Match_Intelligence_2026/05_ML_Models/serialized_models/total_goals_dummy_mean.joblib",
+            "file": "total_goals_dummy_mean.joblib",
             "loaded": true,
             "class": "DummyRegressor",
             "n_features": 48,
