@@ -13,7 +13,7 @@ A portability defect was corrected in the reusable model registry and loader: ar
 
 The prediction feature builder now rejects a season anchor that belongs to a different UCL season than the selected fixture. The predictor UI labels the anchor generically and explains that it must be the actual first UCL match date for that season.
 
-**The automated prediction smoke tests passed on GitHub Actions.** Hosted browser QA and Streamlit rebuild confirmation are still outstanding, so this audit does not certify the hosted dashboard as fully production-verified.
+**Automated model and Streamlit UI smoke tests passed on GitHub Actions.** Hosted browser QA and Streamlit rebuild confirmation are still outstanding, so this audit does not certify the hosted dashboard as fully production-verified.
 
 ## 2. Repository and artifact checks
 
@@ -54,20 +54,22 @@ These are historical evaluation results read from committed artifacts. The smoke
 - Weather & Stadium explicitly describes ERA5 as descriptive reanalysis.
 - Live Match Center is intentionally disabled pending a verified provider and permitted access.
 
-The source review is not equivalent to a live browser test of every interactive control, chart, download or responsive layout.
+The source review and Streamlit AppTest checks do not replace a live browser test of every interactive control, chart, download or responsive layout.
 
 ## 5. Automated QA results
 
 The repository includes `tests/test_dashboard_prediction.py` and the active GitHub Actions workflow `.github/workflows/dashboard-qa.yml`.
 
-The suite checks:
+The six automated tests cover:
 
-1. All four model artifacts load and expose the expected 48-feature schema.
-2. The feature builder returns one complete, correctly ordered 48-feature row.
-3. The four saved estimators return finite outputs and normalized match-result probabilities.
-4. Same-team fixtures and cross-season anchor mismatches are rejected.
+1. Loading all four model artifacts and checking the 48-feature schema.
+2. Building a complete, correctly ordered 48-feature pre-match row.
+3. Running all four saved estimators and validating finite outputs and normalized result probabilities.
+4. Rejecting same-team fixtures and cross-season anchor mismatches.
+5. Rendering the six non-predictor dashboard modules through Streamlit AppTest.
+6. Rendering the Match Predictor page and executing its prediction button path through Streamlit AppTest.
 
-**PASS — GitHub Actions run #5 succeeded** (run ID: `48284385781`). The test log confirms **4 passed in 0.93 seconds**. Checkout, Python setup, dependency installation and the prediction QA test step all completed successfully. An earlier run #4 also succeeded.
+**PASS — GitHub Actions run #6 succeeded** (run ID: `48284624856`). The test log confirms **6 passed in 3.62 seconds**. Dependency installation and the test step completed successfully. Earlier run #5 also passed its four-test version.
 
 Local command:
 
@@ -81,7 +83,7 @@ python -m pytest -q tests/test_dashboard_prediction.py
 ### Must verify before calling the hosted release complete
 
 1. Open the deployed Streamlit URL after the latest commit and confirm the new build completed.
-2. Navigate through every dashboard module.
+2. Navigate through every dashboard module in the hosted browser.
 3. Run at least one prediction in the hosted app using two distinct teams and a valid fixture date/season anchor.
 4. Confirm the three outcome probabilities are finite and sum to approximately 1.0.
 5. Confirm home-goal and away-goal outputs are finite and non-negative.
@@ -119,9 +121,10 @@ Any future model replacement should require a separate documented evaluation, ar
 **Model registry portability:** corrected in source.  
 **Dashboard source review:** completed.  
 **Season-anchor validation:** passed automated test.  
-**Automated prediction QA:** PASS (4 tests; GitHub Actions run #5).  
+**Automated prediction and Streamlit UI QA:** PASS (6 tests; GitHub Actions run #6).  
 **Fresh saved-model inference smoke test:** PASS.  
-**Live browser QA:** pending.  
+**Dashboard module AppTest rendering:** PASS.  
+**Live hosted browser QA:** pending.  
 **Streamlit hosted rebuild confirmation:** pending.  
 **Final production release certification:** pending the hosted checks above.
 
