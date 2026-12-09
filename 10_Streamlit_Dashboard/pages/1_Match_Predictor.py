@@ -164,6 +164,7 @@ if st.button("Run historical model prediction", type="primary"):
 
         home_goals = float(models["home_goals"].predict(feature_row)[0])
         away_goals = float(models["away_goals"].predict(feature_row)[0])
+        total_goals_baseline = float(models["total_goals"].predict(feature_row)[0])
         predicted_home = max(0, int(round(home_goals)))
         predicted_away = max(0, int(round(away_goals)))
 
@@ -187,6 +188,11 @@ if st.button("Run historical model prediction", type="primary"):
         g1, g2 = st.columns(2)
         g1.metric("Home goals estimate", f"{home_goals:.2f}")
         g2.metric("Away goals estimate", f"{away_goals:.2f}")
+        st.metric("Total-goals baseline (mean)", f"{total_goals_baseline:.2f}")
+        st.caption(
+            "The total-goals value is a constant Dummy Mean benchmark, not a "
+            "fixture-specific learned estimate."
+        )
         st.subheader("Rounded score estimate")
         st.title(f"{predicted_home} – {predicted_away}")
 
