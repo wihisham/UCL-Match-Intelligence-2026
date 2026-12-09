@@ -188,10 +188,15 @@ elif page == "Player Analytics":
 
 elif page == "Weather & Stadium":
     st.title("🌦️ Weather & Stadium Intelligence")
-    st.warning("Weather and stadium analytics are not yet release-ready.")
-    st.info("The current canonical match table contains no verified weather observations or complete stadium coordinates. Historical weather must be joined using verified venue coordinates and kickoff timestamps; missing values will remain missing.")
-    st.markdown("**Current data policy**")
-    st.markdown("- No synthetic weather observations.\n- No inferred stadium capacity or coordinates.\n- Historical weather remains descriptive and is not added to the prediction models without separate leakage-safe validation.")
+    st.caption("Separate descriptive research subset; not part of the canonical prediction feature matrix.")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Weather-linked matches", "428")
+    c2.metric("Stadiums", "49")
+    c3.metric("Canonical coverage", "20.17%")
+    st.info("The completed research report covers 428 matches across 49 stadiums and 12 seasons (2010/11–2021/22), using ERA5 historical reanalysis. The weather-enriched file is a separate research artifact and is not loaded into this dashboard as a match-level table.")
+    st.markdown("**Interpretation and limitations**")
+    st.markdown("- ERA5 values are reanalysis estimates, not direct measurements inside stadiums.\\n- The nearest hourly observation was within 30 minutes of kickoff for all 428 matches, but was not consistently pre-kickoff.\\n- Stadium capacity metadata is incomplete.\\n- Weather is descriptive only and is excluded from the current prediction models.\\n- No synthetic weather observations or inferred stadium attributes are used.")
+    st.caption("Full methodology and quality audit: 08_Research_Report/WEATHER_AND_STADIUM_ANALYSIS_FINAL_REPORT.md")
 
 elif page == "Live Match Center":
     st.title("📡 Live Match Center")
