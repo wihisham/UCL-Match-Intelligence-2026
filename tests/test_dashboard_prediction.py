@@ -85,3 +85,16 @@ def test_feature_builder_rejects_same_team_fixture():
             season_start_date=pd.Timestamp("2026-09-01"),
             feature_names=get_feature_schema("match_result"),
         )
+
+
+def test_feature_builder_rejects_cross_season_anchor():
+    canonical, home_id, away_id = _fixture()
+    with np.testing.assert_raises_regex(ValueError, "same UCL season"):
+        build_fixture_features(
+            canonical=canonical,
+            home_team_id=home_id,
+            away_team_id=away_id,
+            kickoff_date=pd.Timestamp("2026-10-01"),
+            season_start_date=pd.Timestamp("2025-09-01"),
+            feature_names=get_feature_schema("match_result"),
+        )
