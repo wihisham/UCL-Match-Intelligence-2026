@@ -33,7 +33,7 @@ Bangladesh University of Engineering and Technology (BUET)
 
 UCL Match Intelligence 2026 is a football data research project built around UEFA Champions League historical records. It combines source reconciliation, a canonical match dataset, exploratory analysis, pre-match team-form features, chronological machine-learning evaluation and a Streamlit dashboard.
 
-The project is designed as a transparent and reproducible research prototype. The dashboard's Upcoming Fixture Intelligence module accepts a manually entered future match-up and compares both teams using historical UCL evidence only. It does not provide winner calls, W/D/L probabilities or score forecasts.
+The project is designed as a transparent and reproducible research prototype. The dashboard's Upcoming Fixture Intelligence module accepts a manually entered future match-up and compares both teams using historical UCL evidence only. Any W/D/L percentages shown in this context are descriptive frequencies calculated from completed historical matches, not estimates of the upcoming fixture's chances. The dashboard does not provide a predicted winner, upcoming-match W/D/L probabilities or score forecasts.
 
 ## Project at a glance
 
@@ -132,7 +132,7 @@ The result classifier has weak draw recognition (draw F1: 0.07). The goal models
 
 **Streamlit app:** https://ucl-match-intelligence-2026-hsz3vpyadkg8x67zdzr26f.streamlit.app/
 
-The dashboard contains Overview, Upcoming Fixture Intelligence, Team Intelligence, Player Analytics, Weather & Stadium, Data Explorer and a disabled Live Match Center. Upcoming Fixture Intelligence accepts a manually selected future date and two teams, then displays each team's overall UCL record, last-five UCL form, venue-specific record and previous head-to-head meetings using only canonical matches before the fixture date. It does not produce a winner call, W/D/L probabilities or score forecasts. The saved ML models remain part of the historical research and evaluation archive, not this upcoming-fixture interface.
+The dashboard contains Overview, Upcoming Fixture Intelligence, Team Intelligence, Player Analytics, Weather & Stadium, Data Explorer and a disabled Live Match Center. Upcoming Fixture Intelligence accepts a manually selected future date and two teams, then compares each team's overall UCL record, historical W/D/L distribution, last-five UCL form, venue-specific record and previous head-to-head meetings using only canonical matches before the fixture date. Historical W/D/L percentages describe what happened in the selected historical sample; they are not forecast probabilities for the selected fixture. The interface does not produce a winner call, upcoming-match W/D/L probabilities or score forecasts. The saved ML models remain part of the historical research and evaluation archive, not this upcoming-fixture interface.
 
 The hosted app must be checked after each deployment rebuild. A passing GitHub Actions run verifies the automated test suite, but does not by itself certify the hosted browser session or deployment availability.
 
@@ -188,7 +188,9 @@ GitHub Actions runs the dashboard and prediction QA tests on pushes and pull req
 
 ## Important limitations
 
-1. Draw prediction is weak and model probabilities have not been established as calibrated.
+Historical W/D/L percentages in the fixture-comparison module are retrospective descriptive statistics only. They must not be interpreted as the probability that a team will win, draw or lose the upcoming fixture.
+
+1. The archived historical result classifier has weak draw recognition (draw F1: 0.07), and its probabilities have not been established as calibrated. It is not used to generate upcoming-fixture probabilities.
 2. The final test set is heavily concentrated in the 2024/25 and 2025/26 league-phase format.
 3. Domestic-league form, confirmed lineups, injuries, transfers and live match events are not included.
 4. The player-event dataset covers nine UCL finals (2010–2019), not complete seasons or full player careers.
