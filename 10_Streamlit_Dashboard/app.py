@@ -195,7 +195,11 @@ elif page == "Weather & Stadium":
     c3.metric("Canonical coverage", "20.17%")
     st.info("The completed research report covers 428 matches across 49 stadiums and 12 seasons (2010/11–2021/22), using ERA5 historical reanalysis. The weather-enriched file is a separate research artifact and is not loaded into this dashboard as a match-level table.")
     st.markdown("**Interpretation and limitations**")
-    st.markdown("- ERA5 values are reanalysis estimates, not direct measurements inside stadiums.\\n- The nearest hourly observation was within 30 minutes of kickoff for all 428 matches, but was not consistently pre-kickoff.\\n- Stadium capacity metadata is incomplete.\\n- Weather is descriptive only and is excluded from the current prediction models.\\n- No synthetic weather observations or inferred stadium attributes are used.")
+    st.markdown("""- ERA5 values are reanalysis estimates, not direct measurements inside stadiums.
+- The nearest hourly observation was within 30 minutes of kickoff for all 428 matches, but was not consistently pre-kickoff.
+- Stadium capacity metadata is incomplete.
+- Weather is descriptive only and is excluded from the current prediction models.
+- No synthetic weather observations or inferred stadium attributes are used.""")
     st.caption("Full methodology and quality audit: 08_Research_Report/WEATHER_AND_STADIUM_ANALYSIS_FINAL_REPORT.md")
 
 elif page == "Live Match Center":
