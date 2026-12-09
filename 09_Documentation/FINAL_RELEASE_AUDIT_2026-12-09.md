@@ -67,7 +67,7 @@ The suite checks:
 3. The four saved estimators return finite outputs and normalized match-result probabilities.
 4. Same-team fixtures and cross-season anchor mismatches are rejected.
 
-<badge>PASS</badge> **GitHub Actions run #5 succeeded** (run ID: `48284385781`). Checkout, Python setup, dependency installation and the prediction QA test step all completed successfully. An earlier run #4 also succeeded.
+**PASS — GitHub Actions run #5 succeeded** (run ID: `48284385781`). The test log confirms **4 passed in 0.93 seconds**. Checkout, Python setup, dependency installation and the prediction QA test step all completed successfully. An earlier run #4 also succeeded.
 
 Local command:
 
@@ -119,7 +119,7 @@ Any future model replacement should require a separate documented evaluation, ar
 **Model registry portability:** corrected in source.  
 **Dashboard source review:** completed.  
 **Season-anchor validation:** passed automated test.  
-**Automated prediction QA:** PASS (GitHub Actions run #5).  
+**Automated prediction QA:** PASS (4 tests; GitHub Actions run #5).  
 **Fresh saved-model inference smoke test:** PASS.  
 **Live browser QA:** pending.  
 **Streamlit hosted rebuild confirmation:** pending.  
