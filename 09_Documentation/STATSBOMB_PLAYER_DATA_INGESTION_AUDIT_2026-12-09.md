@@ -5,7 +5,7 @@ Generated: 2026-12-09
 ## Scope
 - Nine UEFA Champions League finals, 2010/11 through 2018/19.
 - 34,825 source event records parsed; penalty-shootout period (period 5) shot events excluded from player shot, goal and xG metrics.
-- 334 lineup player-match records retained; 30 match-play goals counted after excluding 15 shootout goals.
+- 334 lineup player-match records retained; 31 match-play goals counted after excluding 15 shootout goals.
 - Derived appearance-level player metrics only. This is not full-season coverage.
 - Raw StatsBomb JSON is not redistributed here; source paths and Git blob hashes are retained in the original source inventory below.
 
