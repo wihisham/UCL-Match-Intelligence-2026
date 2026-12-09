@@ -129,3 +129,14 @@ Any future model replacement should require a separate documented evaluation, ar
 **Final production release certification:** pending the hosted checks above.
 
 Do not describe the hosted release as fully production-verified until the interactive and deployment checks are complete.
+
+
+## 9. 2026/27 fixture predictor extension
+
+Added `10_Streamlit_Dashboard/data/ucl_2026_27_league_phase_fixtures.csv` with 144 league-phase fixtures: 99 completed results and 45 scheduled matches in the 9 December 2026 snapshot. The Match Predictor now offers a preloaded fixture dropdown, single-fixture prediction and batch prediction/export for all scheduled fixtures.
+
+Completed 2026/27 results are appended in memory to the prediction-history frame only. The canonical historical CSV, model-training dataset and saved model artifacts are not modified. Feature generation uses only matches dated before the selected fixture. Teams with no prior UCL record receive explicit zero-history features.
+
+Automated tests now additionally verify fixture count/status coverage, feature completeness for a 2026/27 fixture and finite model outputs across all scheduled fixtures.
+
+**Data boundary:** the fixture file is a static snapshot checked against UEFA's official page on 9 December 2026, not a live feed. It covers the league phase only; qualifying rounds and future knockout fixtures are not included. The schedule/results file must be updated as new results or schedule changes become official.
