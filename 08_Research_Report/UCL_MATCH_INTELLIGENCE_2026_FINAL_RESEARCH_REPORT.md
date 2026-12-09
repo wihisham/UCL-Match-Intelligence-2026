@@ -250,7 +250,7 @@ The Match Predictor is deliberately restricted to completed historical dates. It
 
 The final release pass corrected machine-specific Google Drive paths in the reusable model registry and hardened the model loader to resolve artifacts relative to the dashboard's local `models` directory. It also validates registered feature counts and feature order when estimator metadata is available. The saved model artifacts were not retrained or replaced during this documentation and dashboard polish pass.
 
-GitHub Actions run #24 completed successfully on 9 December 2026: **4 tests passed in 3.47 seconds** on Python 3.12. This verifies the current automated test suite and Streamlit AppTest paths. It does not certify the hosted Streamlit rebuild or every real-browser interaction; those checks remain separate release tasks.
+GitHub Actions run #26 completed successfully on 9 December 2026: **4 tests passed in 3.69 seconds** on Python 3.12. The final predictor test also checks that both goal estimates and the explicitly labelled total-goals baseline are present and non-negative. This verifies the current automated test suite and Streamlit AppTest paths. It does not certify the hosted Streamlit rebuild or every real-browser interaction; those checks remain separate release tasks.
 
 ---
 
