@@ -99,7 +99,7 @@ The result classifier has weak draw recognition (draw F1: 0.07). The goal models
 
 **Streamlit app:** https://ucl-match-intelligence-2026-hsz3vpyadkg8x67zdzr26f.streamlit.app/
 
-The dashboard contains Overview, Match Predictor, Team Intelligence, Player Analytics, Weather & Stadium, Data Explorer and a disabled Live Match Center. The Match Predictor is a historical research interface: select a completed season, two teams and a past date. It displays the saved classifier's three outcome probabilities and the two Poisson goal estimates. When an exact historical fixture is present, it also compares the output with the recorded regulation-time result.
+The dashboard contains Overview, Match Predictor, Team Intelligence, Player Analytics, Weather & Stadium, Data Explorer and a disabled Live Match Center. The Match Predictor is a historical research interface: select a completed season, two teams and a past date. It displays the saved classifier's three outcome probabilities, the two Poisson goal estimates and the constant total-goals Dummy Mean benchmark with an explicit baseline label. When an exact historical fixture is present, it also compares the outcome with the recorded regulation-time result.
 
 The hosted app must be checked after each deployment rebuild. A passing GitHub Actions run verifies the automated test suite, but does not by itself certify the hosted browser session or deployment availability.
 
