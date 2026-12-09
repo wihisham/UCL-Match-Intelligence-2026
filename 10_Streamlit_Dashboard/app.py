@@ -33,12 +33,12 @@ st.sidebar.title("UCL Intelligence")
 st.sidebar.caption("Dashboard Navigation")
 page = st.sidebar.radio(
     "Select Module",
-    ["Overview", "Match Explorer", "Live Match Center",
+    ["Overview", "Match Predictor", "Live Match Center",
      "Team Intelligence", "Player Analytics", "Weather & Stadium", "Data Explorer"]
 )
 st.sidebar.divider()
 st.sidebar.caption("Historical coverage: 2010/11–2025/26")
-st.sidebar.caption("2026/27 provisional data is not part of the canonical model dataset.")
+st.sidebar.caption("Prediction interface is restricted to historical match research.")
 
 author_photo = PROJECT_ROOT / "assets" / "washiul-istiak-hisham.jpg"
 if author_photo.exists():
@@ -67,9 +67,9 @@ if page == "Overview":
                          "reg_home_goals", "reg_away_goals", "stage"]],
                  use_container_width=True, hide_index=True)
     st.subheader("Platform modules")
-    st.markdown("- **Match Explorer:** preloaded fixture selection and manual match details with historical team comparisons.\n- **Team Intelligence:** historical team performance, form and head-to-head.\n- **Data Explorer:** filter and inspect canonical match records.\n- **Player Analytics:** limited StatsBomb open-data coverage; not yet a complete player database.\n- **Weather & Stadium:** separate ERA5 research subset documents 428 matches across 49 stadiums; descriptive only.\n- **Live Match Center:** live provider integration is not connected.")
+    st.markdown("- **Match Predictor:** manual historical match testing with saved ML models and actual-result comparison.\n- **Team Intelligence:** historical team performance, form and head-to-head.\n- **Data Explorer:** filter and inspect canonical match records.\n- **Player Analytics:** limited StatsBomb open-data coverage; not yet a complete player database.\n- **Weather & Stadium:** separate ERA5 research subset documents 428 matches across 49 stadiums; descriptive only.\n- **Live Match Center:** live provider integration is not connected.")
 
-elif page == "Match Explorer":
+elif page == "Match Predictor":
     st.switch_page("pages/1_Match_Predictor.py")
     st.stop()
 
