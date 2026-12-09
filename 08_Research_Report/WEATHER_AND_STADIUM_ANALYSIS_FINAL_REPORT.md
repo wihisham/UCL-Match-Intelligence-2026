@@ -3,7 +3,7 @@
 
 **Project:** UCL Match Intelligence 2026\
 **Analysis Module:** Stadium and Historical Weather Intelligence\
-**Report Version:** 1.0\
+**Report Version:** 1.1\
 **Analysis Status:** Completed\
 **Primary Weather Dataset:** 428 UEFA Champions League Matches\
 **Coverage Period:** 2010/11–2021/22\
@@ -319,7 +319,7 @@ The descriptive analysis used 428 weather-enriched matches.
 | 15–20°C | 76 | 17.76% |
 | Above 20°C | 33 | 7.71% |
 
-The 10–15°C category contains the largest number of matches.
+![Match-time temperature distribution](../assets/figures/notebook/15_weather_temperature_distribution.png)\n\n*Figure 1. Distribution of temperature observations in the weather-enriched sample.*\n\nThe 10–15°C category contains the largest number of matches.
 
 ## 6.2 Humidity Distribution
 
@@ -478,7 +478,7 @@ and total regulation-time goals:
 | Wind direction | 0.037 |
 | Wind gusts | -0.006 |
 
-All coefficients are weak in magnitude.
+![Weather variable correlation matrix](../assets/figures/notebook/23_weather_correlation_matrix.png)\n\n*Figure 3. Pearson correlation matrix among the eight weather variables.*\n\nAll coefficients are weak in magnitude.
 
 No strong monotonic association between an individual weather
 variable and total goals was identified in this sample.
