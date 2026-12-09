@@ -15,7 +15,7 @@ streamlit run 10_Streamlit_Dashboard/app.py
 - **Match Predictor:** builds the saved model's 48 pre-match features from completed UCL history and loads existing serialized models. It does not retrain or overwrite them.
 - **Team Intelligence:** historical W/D/L, points, goals for/against, season breakdown, recent form and head-to-head.
 - **Data Explorer:** filters canonical match records and exports the filtered rows as CSV.
-- **Player Analytics:** deliberately coverage-limited. The audited StatsBomb sample is sparse and does not support a complete UCL player database.
+- **Player Analytics:** displays the audited inventory of nine UCL finals (2010–2019) with event and lineup files. The audited sample contains no 360 data. Player metrics remain withheld until the underlying event/lineup JSON is ingested and validated.
 - **Weather & Stadium:** reports the separately audited weather subset (428 matches, 49 stadiums, 2010/11–2021/22). This is descriptive ERA5 reanalysis, not direct stadium-sensor data, and is not used in prediction.
 - **Live Match Center:** disabled until a verified live-data provider and its coverage/licensing are established.
 
