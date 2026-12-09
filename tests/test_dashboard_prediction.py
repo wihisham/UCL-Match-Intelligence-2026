@@ -26,19 +26,17 @@ def test_dashboard_modules_render_without_streamlit_exceptions():
         assert len(app.exception) == 0, f"Dashboard module failed to render: {module}"
 
 
-def test_historical_match_predictor_renders_without_upcoming_fixture_mode():
+def test_upcoming_fixture_intelligence_page_renders():
     from streamlit.testing.v1 import AppTest
 
     page = DASHBOARD_DIR / "pages" / "1_Match_Predictor.py"
     app = AppTest.from_file(str(page), default_timeout=30).run()
     assert len(app.exception) == 0
     labels = [str(item.label) for item in app.selectbox]
-    assert "Historical season" in labels
     assert "Home team" in labels
     assert "Away team" in labels
-    assert any("Historical match date" in str(item.label) for item in app.date_input)
-    assert any("Run historical model prediction" in str(item.label) for item in app.button)
-    assert not any("2026/27 Season Fixtures" in str(item) for item in app.radio)
+    assert any("Upcoming fixture date" in str(item.label) for item in app.date_input)
+    assert any(item.label == "Analyse fixture" for item in app.button)
 
 
 def test_feature_builder_excludes_selected_and_later_matches():
@@ -107,40 +105,15 @@ def test_feature_builder_excludes_selected_and_later_matches():
     assert features.loc[0, "home_team_matches"] == 1
 
 
-def test_historical_predictor_runs_and_displays_three_outcome_percentages():
+def test_upcoming_fixture_analysis_displays_historical_evidence_only():
     from streamlit.testing.v1 import AppTest
 
     page = DASHBOARD_DIR / "pages" / "1_Match_Predictor.py"
     app = AppTest.from_file(str(page), default_timeout=45).run()
     assert len(app.exception) == 0
-
-    run_button = next(
-        item for item in app.button
-        if item.label == "Run historical model prediction"
-    )
-    run_button.click().run()
+    next(item for item in app.button if item.label == "Analyse fixture").click().run()
     assert len(app.exception) == 0
-
-    metrics = {item.label: item.value for item in app.metric}
-    expected = {
-        "Home win", "Draw", "Away win",
-        "Home goals estimate", "Away goals estimate",
-        "Total-goals baseline (mean)",
-    }
-    assert expected.issubset(metrics), f"Missing prediction metrics: {metrics}"
-
-    percentages = [
-        float(str(metrics[label]).replace("%", "").strip())
-        for label in ("Home win", "Draw", "Away win")
-    ]
-    assert all(0.0 <= value <= 100.0 for value in percentages)
-    assert abs(sum(percentages) - 100.0) <= 0.2
-
-    goal_values = [
-        float(str(metrics[label]).replace(",", ""))
-        for label in (
-            "Home goals estimate", "Away goals estimate",
-            "Total-goals baseline (mean)",
-        )
-    ]
-    assert all(value >= 0.0 and value < float("inf") for value in goal_values)
+    metric_labels = {item.label for item in app.metric}
+    assert "Previous UCL meetings" in metric_labels
+    assert not metric_labels.intersection({"Home win", "Draw", "Away win"})
+    assert not metric_labels.intersection({"Home goals estimate", "Away goals estimate"})
