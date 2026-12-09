@@ -132,3 +132,86 @@ def test_match_predictor_page_renders_and_executes_prediction():
     app.button[0].click()
     app.run()
     assert len(app.exception) == 0, "Match Predictor failed to execute its prediction path."
+
+
+def test_2026_27_fixture_snapshot_and_pre_match_result_history():
+    fixture_file = DASHBOARD_DIR / "data" / "ucl_2026_27_league_phase_fixtures.csv"
+    fixtures = pd.read_csv(fixture_file)
+    assert len(fixtures) == 144
+    assert fixtures["fixture_id"].is_unique
+    assert fixtures["home_team_id"].notna().all()
+    assert fixtures["away_team_id"].notna().all()
+    assert (fixtures["status"] == "played").sum() == 99
+    assert (fixtures["status"] == "scheduled").sum() == 45
+
+    historical = load_canonical_data()
+    played = fixtures[fixtures["status"] == "played"].copy()
+    played["match_date"] = pd.to_datetime(played["match_date"])
+    current = pd.DataFrame({
+        "canonical_match_id": played["fixture_id"],
+        "match_date": played["match_date"],
+        "home_team_id": played["home_team_id"].astype(str),
+        "away_team_id": played["away_team_id"].astype(str),
+        "reg_home_goals": played["reg_home_goals"],
+        "reg_away_goals": played["reg_away_goals"],
+    })
+    combined = pd.concat([historical, current], ignore_index=True, sort=False)
+
+    scheduled = fixtures[fixtures["status"] == "scheduled"].copy()
+    scheduled["match_date"] = pd.to_datetime(scheduled["match_date"])
+    fixture = scheduled.sort_values("match_date").iloc[0]
+    X = build_fixture_features(
+        canonical=combined,
+        home_team_id=str(fixture["home_team_id"]),
+        away_team_id=str(fixture["away_team_id"]),
+        kickoff_date=fixture["match_date"],
+        season_start_date=pd.Timestamp("2026-07-07"),
+        feature_names=get_feature_schema("match_result"),
+    )
+    assert X.shape == (1, 48)
+    assert not X.isna().any().any()
+    assert int(X.iloc[0]["season_numeric"]) == 2026
+
+    prediction = predict_match(X)
+    assert len(prediction["match_result"]) == 3
+    assert np.isclose(sum(prediction["match_result"].values()), 1.0, atol=1e-6)
+
+
+def test_all_scheduled_2026_27_fixtures_can_be_predicted():
+    fixture_file = DASHBOARD_DIR / "data" / "ucl_2026_27_league_phase_fixtures.csv"
+    fixtures = pd.read_csv(fixture_file)
+    historical = load_canonical_data()
+    played = fixtures[fixtures["status"] == "played"].copy()
+    played["match_date"] = pd.to_datetime(played["match_date"])
+    current = pd.DataFrame({
+        "canonical_match_id": played["fixture_id"],
+        "match_date": played["match_date"],
+        "home_team_id": played["home_team_id"].astype(str),
+        "away_team_id": played["away_team_id"].astype(str),
+        "reg_home_goals": played["reg_home_goals"],
+        "reg_away_goals": played["reg_away_goals"],
+    })
+    combined = pd.concat([historical, current], ignore_index=True, sort=False)
+    scheduled = fixtures[fixtures["status"] == "scheduled"].copy()
+    scheduled["match_date"] = pd.to_datetime(scheduled["match_date"])
+    models = load_models()
+    features = get_feature_schema("match_result")
+
+    outputs = []
+    for fixture in scheduled.itertuples(index=False):
+        X = build_fixture_features(
+            canonical=combined,
+            home_team_id=str(fixture.home_team_id),
+            away_team_id=str(fixture.away_team_id),
+            kickoff_date=fixture.match_date,
+            season_start_date=pd.Timestamp("2026-07-07"),
+            feature_names=features,
+        )
+        assert not X.isna().any().any(), fixture.fixture_id
+        probs = models["match_result"].predict_proba(X)[0]
+        assert np.isfinite(probs).all(), fixture.fixture_id
+        assert np.isclose(probs.sum(), 1.0, atol=1e-6), fixture.fixture_id
+        outputs.append(float(models["home_goals"].predict(X)[0]))
+        outputs.append(float(models["away_goals"].predict(X)[0]))
+    assert len(outputs) == 2 * len(scheduled)
+    assert np.isfinite(outputs).all()
