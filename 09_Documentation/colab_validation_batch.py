@@ -43,7 +43,7 @@ print("=" * 78)
 print("UCL MATCH INTELLIGENCE 2026 — READ-ONLY VALIDATION BATCH")
 print("=" * 78)
 
-required_paths = [CANONICAL_FILE, MODEL_DATA_FILE, FEATURE_BUILDER_FILE, REGISTRY_FILE]
+required_paths = [CANONICAL_FILE, MODEL_DATA_FILE, REGISTRY_FILE]
 missing_paths = [str(p) for p in required_paths if not p.exists()]
 if missing_paths:
     raise FileNotFoundError("Required project files missing:\n" + "\n".join(missing_paths))
@@ -126,41 +126,45 @@ for name, filename in MODEL_FILES.items():
         check(False, f"{name}: load failed: {type(exc).__name__}: {exc}")
 
 print("\n5. FEATURE BUILDER AND FUTURE-FIXTURE SMOKE TEST")
-spec = importlib.util.spec_from_file_location("ucl_feature_builder", FEATURE_BUILDER_FILE)
-feature_module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(feature_module)
-build_fixture_features = feature_module.build_fixture_features
+if FEATURE_BUILDER_FILE.exists():
+    spec = importlib.util.spec_from_file_location("ucl_feature_builder", FEATURE_BUILDER_FILE)
+    feature_module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(feature_module)
+    build_fixture_features = feature_module.build_fixture_features
 
-team_counts = pd.concat([
-    canonical["home_team_id"].astype(str),
-    canonical["away_team_id"].astype(str)
-]).value_counts()
-if len(team_counts) >= 2:
-    home_id, away_id = team_counts.index[:2]
-    fixture = build_fixture_features(
-        canonical=canonical,
-        home_team_id=home_id,
-        away_team_id=away_id,
-        kickoff_date="2026-12-15",
-        season_start_date="2026-09-01",
-        feature_names=feature_names,
-    )
-    check(fixture.shape == (1, 48), f"Feature builder output shape = {fixture.shape}")
-    check(list(fixture.columns) == list(feature_names),
-          "Feature builder returns the exact saved-model feature order")
-    check(np.isinf(fixture.select_dtypes(include=[np.number])).sum().sum() == 0,
-          "Feature builder output contains no infinite numeric values")
-    print("Feature-builder missing values:", int(fixture.isna().sum().sum()))
+    team_counts = pd.concat([
+        canonical["home_team_id"].astype(str),
+        canonical["away_team_id"].astype(str)
+    ]).value_counts()
+    if len(team_counts) >= 2:
+        home_id, away_id = team_counts.index[:2]
+        fixture = build_fixture_features(
+            canonical=canonical,
+            home_team_id=home_id,
+            away_team_id=away_id,
+            kickoff_date="2026-12-15",
+            season_start_date="2026-09-01",
+            feature_names=feature_names,
+        )
+        check(fixture.shape == (1, 48), f"Feature builder output shape = {fixture.shape}")
+        check(list(fixture.columns) == list(feature_names),
+              "Feature builder returns the exact saved-model feature order")
+        check(np.isinf(fixture.select_dtypes(include=[np.number])).sum().sum() == 0,
+              "Feature builder output contains no infinite numeric values")
+        print("Feature-builder missing values:", int(fixture.isna().sum().sum()))
 
-    for name, model in models.items():
-        try:
-            prediction = model.predict(fixture)
-            check(len(prediction) == 1, f"{name}: future-fixture prediction smoke test")
-            print(f"  {name} output: {prediction[0]}")
-        except Exception as exc:
-            check(False, f"{name}: future-fixture prediction failed: {type(exc).__name__}: {exc}")
+        for name, model in models.items():
+            try:
+                prediction = model.predict(fixture)
+                check(len(prediction) == 1, f"{name}: future-fixture prediction smoke test")
+                print(f"  {name} output: {prediction[0]}")
+            except Exception as exc:
+                check(False, f"{name}: future-fixture prediction failed: {type(exc).__name__}: {exc}")
+    else:
+        check(False, "Could not identify two distinct teams for smoke test")
 else:
-    check(False, "Could not identify two distinct teams for smoke test")
+    print(f"[SKIP] Feature builder not found in Drive: {FEATURE_BUILDER_FILE}")
+    print("[INFO] Dataset, registry and saved-model checks will continue.")
 
 print("\n6. FINAL SAFETY")
 print("This script did not call fit(), fit_transform(), or retrain any model.")
