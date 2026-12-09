@@ -132,7 +132,7 @@ The result classifier has weak draw recognition (draw F1: 0.07). The goal models
 
 **Streamlit app:** https://ucl-match-intelligence-2026-hsz3vpyadkg8x67zdzr26f.streamlit.app/
 
-The dashboard contains Overview, Upcoming Fixture Intelligence, Team Intelligence, Player Analytics, Weather & Stadium, Data Explorer and a disabled Live Match Center. Upcoming Fixture Intelligence accepts a manually selected future date and two teams, then compares each team's overall UCL record, historical W/D/L distribution, last-five UCL form, venue-specific record and previous head-to-head meetings using only canonical matches before the fixture date. Historical W/D/L percentages describe what happened in the selected historical sample; they are not forecast probabilities for the selected fixture. The interface does not produce a winner call, upcoming-match W/D/L probabilities or score forecasts. The saved ML models remain part of the historical research and evaluation archive, not this upcoming-fixture interface.
+The dashboard contains Overview, Upcoming Fixture Intelligence, Team Intelligence, Player Analytics, Weather & Stadium, Data Explorer and a disabled Live Match Center. Upcoming Fixture Intelligence accepts a manually selected future date and two teams, then compares each team's overall UCL record (including historical W/D/L counts), last-five UCL form, venue-specific record and previous head-to-head meetings using only canonical matches before the fixture date. The W/D/L counts are retrospective summaries of the selected historical sample; they are not forecast probabilities for the selected fixture. The interface does not produce a winner call, upcoming-match W/D/L probabilities or score forecasts. The saved ML models remain part of the historical research and evaluation archive, not this upcoming-fixture interface.
 
 The hosted app must be checked after each deployment rebuild. A passing GitHub Actions run verifies the automated test suite, but does not by itself certify the hosted browser session or deployment availability.
 
@@ -188,7 +188,7 @@ GitHub Actions runs the dashboard and prediction QA tests on pushes and pull req
 
 ## Important limitations
 
-Historical W/D/L percentages in the fixture-comparison module are retrospective descriptive statistics only. They must not be interpreted as the probability that a team will win, draw or lose the upcoming fixture.
+Historical W/D/L counts in the fixture-comparison module are retrospective descriptive statistics only. Any percentages calculated from those counts would also be historical frequencies, not the probability that a team will win, draw or lose the upcoming fixture.
 
 1. The archived historical result classifier has weak draw recognition (draw F1: 0.07), and its probabilities have not been established as calibrated. It is not used to generate upcoming-fixture probabilities.
 2. The final test set is heavily concentrated in the 2024/25 and 2025/26 league-phase format.
