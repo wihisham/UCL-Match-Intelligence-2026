@@ -4,7 +4,7 @@
 **Author:** Washiul Istiak Hisham  
 **Affiliation:** Department of Electrical and Electronic Engineering, Bangladesh University of Engineering and Technology (BUET)  
 **Project status:** Research prototype and historical analytics platform  
-**Report version:** 1.2  
+**Report version:** 1.3  
 **Evidence cut-off:** 9 December 2026
 
 ---
@@ -15,7 +15,7 @@ UCL Match Intelligence 2026 is a reproducible data-engineering, historical analy
 
 Four saved estimators are packaged: a Logistic Regression classifier for regulation-time match result, Poisson Regression models for home and away regulation-time goals, and a Dummy Mean baseline for total goals. The chronological test set contains 383 matches. The classifier achieved 0.5457 accuracy, 0.4138 macro F1 and 0.9839 log loss. Home-goal and away-goal MAE were 1.2105 and 1.0334 respectively. The total-goals Dummy Mean baseline achieved MAE 1.5417 and negative R² (-0.0396), indicating that it does not explain match-specific variation.
 
-The results show that historical team-form features contain some predictive signal, but current predictive performance is limited. Draw recognition is particularly weak, goal-model explanatory power is modest, and the evaluation set is concentrated in the post-2024 league-phase format. The project is therefore best understood as a transparent research benchmark and analytics prototype, not a reliable live forecasting service.
+The results show that historical team-form features contain some predictive signal, but current predictive performance is limited. Draw recognition is particularly weak, goal-model explanatory power is modest, and the evaluation set is concentrated in the post-2024 league-phase format. The project is therefore best understood as a transparent research benchmark and historical analytics prototype, not a reliable live forecasting service. The current Upcoming Fixture Intelligence interface uses historical W/D/L frequencies only as descriptive summaries; it does not estimate the probability of any outcome in a future fixture.
 
 **Keywords:** UEFA Champions League, football analytics, machine learning, chronological validation, Logistic Regression, Poisson Regression, data engineering, ERA5.
 
@@ -275,14 +275,14 @@ The 2023/24 result is based on only five matches and is not statistically repres
 The Streamlit dashboard includes:
 
 - Overview and historical match summaries;
-- Match Predictor for manual historical match testing;
+- Upcoming Fixture Intelligence for manually entered future fixtures, using retrospective team and venue records;
 - Team Intelligence with historical performance and head-to-head views;
 - Player Analytics for the nine-final StatsBomb sample;
 - Weather & Stadium coverage and methodology notes;
 - Data Explorer with filters and CSV export;
 - Live Match Center, intentionally disabled until a verified provider and permitted data access are established.
 
-The Match Predictor is deliberately restricted to completed historical dates. It does not load upcoming fixtures or present live forecasts. It constructs a 48-feature row from canonical records dated strictly before the selected date, then loads the saved Logistic Regression and Poisson artifacts without retraining. The interface displays the three historical class probabilities, home/away goal estimates and the total-goals Dummy Mean benchmark. The baseline is explicitly labelled as a constant reference value, not a fixture-specific learned estimate.
+The previous historical Match Predictor workflow is no longer the dashboard's upcoming-fixture interface. The current Upcoming Fixture Intelligence page accepts a manually selected future date and two teams, then compares their completed UCL records using canonical matches dated strictly before the selected fixture date. It presents retrospective overall W/D/L records or frequencies, recent UCL form, role-specific home/away records and historical head-to-head evidence. These historical percentages are descriptive sample frequencies only. They are not calibrated estimates or probabilities for the upcoming match, and the page does not output a predicted winner, upcoming W/D/L probabilities or a score forecast. The saved Logistic Regression and Poisson artifacts remain part of the historical research and retrospective model evaluation archive; they are not used to generate upcoming-fixture predictions.
 
 The final release pass corrected machine-specific Google Drive paths in the reusable model registry and hardened the model loader to resolve artifacts relative to the dashboard's local `models` directory. It also validates registered feature counts and feature order when estimator metadata is available. The saved model artifacts were not retrained or replaced during this documentation and dashboard polish pass.
 
@@ -292,7 +292,7 @@ GitHub Actions run #26 completed successfully on 9 December 2026: **4 tests pass
 
 ## 9. Limitations and Threats to Validity
 
-1. **Weak draw recognition:** only 3 of 61 test draws were correctly classified in the recorded evaluation.
+1. **Weak draw recognition:** only 3 of 61 test draws were correctly classified in the recorded evaluation. Consequently, the archived classifier is not exposed as an upcoming-fixture probability service.
 2. **Temporal distribution shift:** nearly the entire test set belongs to the newer league-phase format, while the earlier training history is dominated by the former format.
 3. **Limited model signal:** goal-model R² values are low; the total-goals baseline has negative R².
 4. **Restricted feature coverage:** domestic form, lineups, injuries, transfers and live events are absent.
@@ -300,7 +300,7 @@ GitHub Actions run #26 completed successfully on 9 December 2026: **4 tests pass
 6. **Player coverage:** the player-event dataset contains nine finals, not full-season coverage.
 7. **Weather coverage:** the ERA5 subset covers 428 matches and is not consistently pre-kickoff; it is excluded from prediction.
 8. **Venue metadata:** stadium capacity and historical venue identity remain incomplete in some cases.
-9. **Calibration:** probability calibration and decision-curve utility have not been established.
+9. **Calibration:** probability calibration and decision-curve utility have not been established. Historical W/D/L percentages displayed for team comparison are observed frequencies, not calibrated model probabilities.
 10. **External validity:** retrospective results on the available test period do not guarantee performance on future seasons.
 11. **Source rights:** licensing and attribution obligations differ across upstream sources and require review before redistribution.
 12. **Deployment verification:** a successful source commit is not equivalent to a verified live application release.
@@ -313,7 +313,7 @@ The project delivers a curated historical UCL match dataset, a documented featur
 
 The machine-learning results are more cautious. Logistic Regression provides a measurable but limited classification benchmark, with poor draw recognition. Poisson models provide modest goal-estimation signal. The total-goals Dummy Mean baseline does not provide match-specific predictive value. These findings are important because they prevent the dashboard from presenting weak models as highly reliable.
 
-The current project is a useful research prototype and reproducible analytical foundation. It is not yet a validated production forecasting system. Future work should prioritize stronger temporal validation, format-aware evaluation, improved draw modelling, probability calibration, additional pre-match covariates with verified availability, and broader player and venue coverage.
+The current project is a useful research prototype and reproducible analytical foundation. Its upcoming-fixture interface is a historical comparison tool, not a forecasting system. Retrospective W/D/L percentages summarize past outcomes and must not be interpreted as future-match probabilities. The saved predictive estimators are retained for research evaluation only; the project does not expose upcoming winner, W/D/L-probability or score forecasts. Future work should prioritize stronger temporal validation, format-aware evaluation, improved draw modelling, probability calibration, additional pre-match covariates with verified availability, and broader player and venue coverage.
 
 ---
 
@@ -364,4 +364,4 @@ The saved estimator metadata records scikit-learn 1.6.1 and joblib 1.6.0. Reprod
 
 ## Research Integrity Statement
 
-All numerical results in this report are transcribed from the project's committed evaluation and EDA artifacts available at the stated evidence cut-off. The current source-level dashboard QA was executed through GitHub Actions run #26, which passed four tests in 3.69 seconds on Python 3.12. This does not mean the entire research notebook or hosted dashboard was freshly re-executed. Hosted rebuild and real-browser checks remain separately identified in the final release audit. No missing data, model metric or external validation result has been fabricated.
+All numerical results in this report are transcribed from the project's committed evaluation and EDA artifacts available at the stated evidence cut-off. The dashboard description reflects the current Upcoming Fixture Intelligence design: retrospective W/D/L frequencies are descriptive only, and no upcoming-match outcome probabilities are produced. The prior historical model metrics remain reported solely as retrospective research results. A successful source-level QA run does not mean the entire research notebook or hosted dashboard was freshly re-executed. Hosted rebuild and real-browser checks remain separately identified in the final release audit. No missing data, model metric or external validation result has been fabricated.
