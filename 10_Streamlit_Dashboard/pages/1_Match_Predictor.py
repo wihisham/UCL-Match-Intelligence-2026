@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-import numpy as np
 import joblib
 from pathlib import Path
 from datetime import date, timedelta
@@ -9,7 +8,6 @@ from utils.data_loader import load_canonical_data
 from utils.feature_builder import build_fixture_features
 
 APP_DIR = Path(__file__).resolve().parent.parent
-DATASET_FILE = APP_DIR / "data" / "ucl_model_dataset_v2.csv"
 MODEL_DIR = APP_DIR / "models"
 
 MODEL_FILES = {
@@ -112,14 +110,14 @@ with date_col:
     )
 with anchor_col:
     season_start_date = st.date_input(
-        "2026/27 season anchor (first UCL match date)",
+        "Season anchor (first UCL match date)",
         value=season_anchor_default,
-        help="Use the actual first UCL match date of this season. The model's season_elapsed_days feature is measured from the season's first match date."
+        help="Enter the actual first UCL match date for the same season as the selected fixture. The season_elapsed_days feature is measured from this date."
     )
 
 st.caption(
     "Team form is calculated only from completed UCL matches before the selected fixture date. "
-    "The season anchor should be the actual opening match date for the most faithful feature alignment."
+    "Use the actual opening match date for the selected season as the season anchor."
 )
 
 if st.button("Run my models", type="primary", use_container_width=True):
