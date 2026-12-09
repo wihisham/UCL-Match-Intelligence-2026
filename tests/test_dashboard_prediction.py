@@ -98,3 +98,37 @@ def test_feature_builder_rejects_cross_season_anchor():
             season_start_date=pd.Timestamp("2025-09-01"),
             feature_names=get_feature_schema("match_result"),
         )
+
+
+def test_dashboard_modules_render_without_streamlit_exceptions():
+    from streamlit.testing.v1 import AppTest
+
+    app_file = DASHBOARD_DIR / "app.py"
+    modules = [
+        "Overview",
+        "Team Intelligence",
+        "Player Analytics",
+        "Weather & Stadium",
+        "Live Match Center",
+        "Data Explorer",
+    ]
+
+    for module in modules:
+        app = AppTest.from_file(str(app_file), default_timeout=30).run()
+        assert len(app.exception) == 0, f"Initial dashboard render failed: {module}"
+
+        app.sidebar.radio[0].set_value(module)
+        app.run()
+        assert len(app.exception) == 0, f"Dashboard module failed to render: {module}"
+
+
+def test_match_predictor_page_renders_and_executes_prediction():
+    from streamlit.testing.v1 import AppTest
+
+    predictor_file = DASHBOARD_DIR / "pages" / "1_Match_Predictor.py"
+    app = AppTest.from_file(str(predictor_file), default_timeout=30).run()
+    assert len(app.exception) == 0, "Match Predictor initial render failed."
+
+    app.button[0].click()
+    app.run()
+    assert len(app.exception) == 0, "Match Predictor failed to execute its prediction path."
