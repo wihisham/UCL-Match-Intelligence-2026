@@ -33,7 +33,7 @@ st.sidebar.title("UCL Intelligence")
 st.sidebar.caption("Dashboard Navigation")
 page = st.sidebar.radio(
     "Select Module",
-    ["Overview", "Match Predictor", "Live Match Center",
+    ["Overview", "Match Explorer", "Live Match Center",
      "Team Intelligence", "Player Analytics", "Weather & Stadium", "Data Explorer"]
 )
 st.sidebar.divider()
@@ -67,9 +67,9 @@ if page == "Overview":
                          "reg_home_goals", "reg_away_goals", "stage"]],
                  use_container_width=True, hide_index=True)
     st.subheader("Platform modules")
-    st.markdown("- **Match Predictor:** existing saved models; no retraining.\n- **Team Intelligence:** historical team performance, form and head-to-head.\n- **Data Explorer:** filter and inspect canonical match records.\n- **Player Analytics:** limited StatsBomb open-data coverage; not yet a complete player database.\n- **Weather & Stadium:** separate ERA5 research subset documents 428 matches across 49 stadiums; descriptive only.\n- **Live Match Center:** live provider integration is not connected.")
+    st.markdown("- **Match Explorer:** preloaded fixture selection and manual match details with historical team comparisons.\n- **Team Intelligence:** historical team performance, form and head-to-head.\n- **Data Explorer:** filter and inspect canonical match records.\n- **Player Analytics:** limited StatsBomb open-data coverage; not yet a complete player database.\n- **Weather & Stadium:** separate ERA5 research subset documents 428 matches across 49 stadiums; descriptive only.\n- **Live Match Center:** live provider integration is not connected.")
 
-elif page == "Match Predictor":
+elif page == "Match Explorer":
     st.switch_page("pages/1_Match_Predictor.py")
     st.stop()
 
