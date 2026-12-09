@@ -5,7 +5,6 @@ from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = APP_DIR.parent
-
 sys.path.insert(0, str(APP_DIR))
 
 from utils.data_loader import load_canonical_data
@@ -17,112 +16,185 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ------------------------------------------------------------
-# NAVIGATION
-# ------------------------------------------------------------
+@st.cache_data
+def get_data():
+    df = load_canonical_data()
+    df["match_date"] = pd.to_datetime(df["match_date"], errors="coerce")
+    df["reg_home_goals"] = pd.to_numeric(df["reg_home_goals"], errors="coerce")
+    df["reg_away_goals"] = pd.to_numeric(df["reg_away_goals"], errors="coerce")
+    df = df.dropna(subset=["match_date", "reg_home_goals", "reg_away_goals"]).copy()
+    df["total_goals"] = df["reg_home_goals"] + df["reg_away_goals"]
+    df["result"] = "Draw"
+    df.loc[df["reg_home_goals"] > df["reg_away_goals"], "result"] = "Home Win"
+    df.loc[df["reg_home_goals"] < df["reg_away_goals"], "result"] = "Away Win"
+    return df.sort_values("match_date").reset_index(drop=True)
 
 st.sidebar.title("UCL Intelligence")
 st.sidebar.caption("Dashboard Navigation")
-
 page = st.sidebar.radio(
     "Select Module",
-    [
-        "Overview",
-        "Match Predictor",
-        "Live Match Center",
-        "Team Intelligence",
-        "Player Analytics",
-        "Weather & Stadium",
-        "Data Explorer"
-    ]
+    ["Overview", "Match Predictor", "Live Match Center",
+     "Team Intelligence", "Player Analytics", "Weather & Stadium", "Data Explorer"]
 )
-
 st.sidebar.divider()
-st.sidebar.caption("UCL Match Intelligence 2026")
 st.sidebar.caption("Historical coverage: 2010/11–2025/26")
-st.sidebar.caption("2026/27: Provisional layer")
+st.sidebar.caption("2026/27 provisional data is not part of the canonical model dataset.")
 
-st.sidebar.divider()
 author_photo = PROJECT_ROOT / "assets" / "washiul-istiak-hisham.jpg"
 if author_photo.exists():
     st.sidebar.image(str(author_photo), width=140)
-
 st.sidebar.caption("Project Author")
 st.sidebar.markdown("**Washiul Istiak Hisham**  \nEEE, Bangladesh University of Engineering and Technology (BUET)")
 
-# ------------------------------------------------------------
-# OVERVIEW
-# ------------------------------------------------------------
+try:
+    df = get_data()
+except Exception as exc:
+    st.error(f"Historical dataset could not be loaded: {exc}")
+    st.stop()
 
 if page == "Overview":
     st.title("⚽ UCL Match Intelligence 2026")
-    st.write(
-        "A data-driven UEFA Champions League analytics platform."
-    )
-
-    try:
-        df = load_canonical_data()
-
-        c1, c2, c3 = st.columns(3)
-        c1.metric("Historical Matches", f"{len(df):,}")
-        c2.metric("Dataset Columns", len(df.columns))
-
-        season_col = "season" if "season" in df.columns else None
-        c3.metric(
-            "Seasons",
-            df[season_col].nunique() if season_col else "N/A"
-        )
-
-        st.subheader("Recent Historical Records")
-        st.dataframe(df.tail(10), use_container_width=True)
-
-    except Exception as e:
-        st.error(f"Dataset loading failed: {e}")
-
-    st.subheader("Platform Modules")
-    st.markdown("""
-    - **Match Predictor:** Saved historical ML models
-    - **Live Match Center:** Live fixtures and scores (integration pending)
-    - **Team Intelligence:** Team-level analytics
-    - **Player Analytics:** StatsBomb open-data coverage
-    - **Weather & Stadium:** Coverage-aware historical analysis
-    - **Data Explorer:** Historical match dataset exploration
-    """)
-
-# ------------------------------------------------------------
-# MATCH PREDICTOR
-# ------------------------------------------------------------
+    st.write("A data-driven UEFA Champions League historical analytics and prediction platform.")
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Historical matches", f"{len(df):,}")
+    c2.metric("Seasons", str(df["season"].nunique()))
+    c3.metric("Teams", str(pd.unique(pd.concat([df["home_team_canonical"], df["away_team_canonical"]])).size))
+    c4.metric("Goals", f"{int(df['total_goals'].sum()):,}")
+    st.subheader("Recent historical matches")
+    recent = df.tail(10).copy()
+    recent["match_date"] = recent["match_date"].dt.strftime("%Y-%m-%d")
+    st.dataframe(recent[["match_date", "season", "home_team_canonical", "away_team_canonical",
+                         "reg_home_goals", "reg_away_goals", "stage"]],
+                 use_container_width=True, hide_index=True)
+    st.subheader("Platform modules")
+    st.markdown("- **Match Predictor:** existing saved models; no retraining.\n- **Team Intelligence:** historical team performance, form and head-to-head.\n- **Data Explorer:** filter and inspect canonical match records.\n- **Player Analytics:** limited StatsBomb open-data coverage; not yet a complete player database.\n- **Weather & Stadium:** source coverage must be expanded before analytical claims.\n- **Live Match Center:** live provider integration is not connected.")
 
 elif page == "Match Predictor":
     st.switch_page("pages/1_Match_Predictor.py")
     st.stop()
 
-# ------------------------------------------------------------
-# OTHER MODULE PLACEHOLDERS
-# ------------------------------------------------------------
+elif page == "Team Intelligence":
+    st.title("🏆 Team Intelligence")
+    st.caption("Historical UEFA Champions League performance. Statistics use regulation-time scores in the canonical dataset.")
+    teams = sorted(set(df["home_team_canonical"].dropna()) | set(df["away_team_canonical"].dropna()))
+    seasons = sorted(df["season"].dropna().unique())
+    a, b = st.columns(2)
+    with a:
+        selected_team = st.selectbox("Select team", teams)
+    with b:
+        season_options = ["All seasons"] + seasons
+        selected_season = st.selectbox("Season filter", season_options, index=0)
+    team_df = df[(df["home_team_canonical"] == selected_team) | (df["away_team_canonical"] == selected_team)].copy()
+    if selected_season != "All seasons":
+        team_df = team_df[team_df["season"] == selected_season]
+    team_df["is_home"] = team_df["home_team_canonical"] == selected_team
+    team_df["gf"] = team_df.apply(lambda r: r["reg_home_goals"] if r["is_home"] else r["reg_away_goals"], axis=1)
+    team_df["ga"] = team_df.apply(lambda r: r["reg_away_goals"] if r["is_home"] else r["reg_home_goals"], axis=1)
+    team_df["outcome"] = "D"
+    team_df.loc[team_df["gf"] > team_df["ga"], "outcome"] = "W"
+    team_df.loc[team_df["gf"] < team_df["ga"], "outcome"] = "L"
+    played = len(team_df)
+    wins = int((team_df["outcome"] == "W").sum())
+    draws = int((team_df["outcome"] == "D").sum())
+    losses = int((team_df["outcome"] == "L").sum())
+    points = wins * 3 + draws
+    m1, m2, m3, m4, m5 = st.columns(5)
+    m1.metric("Played", played)
+    m2.metric("Wins", wins)
+    m3.metric("Draws", draws)
+    m4.metric("Losses", losses)
+    m5.metric("Points", points)
+    x1, x2, x3 = st.columns(3)
+    x1.metric("Goals for", int(team_df["gf"].sum()))
+    x2.metric("Goals against", int(team_df["ga"].sum()))
+    x3.metric("Goal difference", int(team_df["gf"].sum() - team_df["ga"].sum()))
+    st.subheader("Season-by-season performance")
+    if not team_df.empty:
+        season_stats = team_df.groupby("season").agg(
+            played=("outcome", "size"),
+            wins=("outcome", lambda s: int((s == "W").sum())),
+            draws=("outcome", lambda s: int((s == "D").sum())),
+            losses=("outcome", lambda s: int((s == "L").sum())),
+            goals_for=("gf", "sum"),
+            goals_against=("ga", "sum")
+        ).reset_index()
+        season_stats["points"] = season_stats["wins"] * 3 + season_stats["draws"]
+        season_stats["goal_difference"] = season_stats["goals_for"] - season_stats["goals_against"]
+        st.dataframe(season_stats.sort_values("season", ascending=False), use_container_width=True, hide_index=True)
+        st.bar_chart(season_stats.set_index("season")[["wins", "draws", "losses"]])
+        st.subheader("Recent form")
+        recent_form = team_df.sort_values("match_date").tail(5).copy()
+        st.write("  ·  ".join(recent_form["outcome"].tolist()) if not recent_form.empty else "No records.")
+        recent_form["match_date"] = recent_form["match_date"].dt.strftime("%Y-%m-%d")
+        st.dataframe(recent_form[["match_date", "home_team_canonical", "away_team_canonical",
+                                  "reg_home_goals", "reg_away_goals", "outcome"]],
+                     use_container_width=True, hide_index=True)
+    else:
+        st.info("No matches found for this selection.")
+    st.subheader("Head-to-head")
+    opponent = st.selectbox("Compare against", [t for t in teams if t != selected_team])
+    h2h = df[
+        ((df["home_team_canonical"] == selected_team) & (df["away_team_canonical"] == opponent)) |
+        ((df["home_team_canonical"] == opponent) & (df["away_team_canonical"] == selected_team))
+    ].sort_values("match_date", ascending=False)
+    st.metric("Meetings in available dataset", len(h2h))
+    if not h2h.empty:
+        h2h_view = h2h[["match_date", "season", "home_team_canonical", "away_team_canonical",
+                        "reg_home_goals", "reg_away_goals", "stage"]].copy()
+        h2h_view["match_date"] = h2h_view["match_date"].dt.strftime("%Y-%m-%d")
+        st.dataframe(h2h_view, use_container_width=True, hide_index=True)
 
-else:
-    st.title(page)
+elif page == "Data Explorer":
+    st.title("🗂️ Historical Data Explorer")
+    st.caption("Explore the verified canonical historical dataset (2010/11–2025/26).")
+    seasons = ["All seasons"] + sorted(df["season"].dropna().unique())
+    teams = ["All teams"] + sorted(set(df["home_team_canonical"].dropna()) | set(df["away_team_canonical"].dropna()))
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        season = st.selectbox("Season", seasons)
+    with c2:
+        team = st.selectbox("Team", teams)
+    with c3:
+        stage_values = ["All stages"] + sorted(df["stage"].dropna().astype(str).unique())
+        stage = st.selectbox("Stage", stage_values)
+    filtered = df.copy()
+    if season != "All seasons":
+        filtered = filtered[filtered["season"] == season]
+    if team != "All teams":
+        filtered = filtered[(filtered["home_team_canonical"] == team) | (filtered["away_team_canonical"] == team)]
+    if stage != "All stages":
+        filtered = filtered[filtered["stage"].astype(str) == stage]
+    st.metric("Matching records", f"{len(filtered):,}")
+    search = st.text_input("Search team names or match identifiers")
+    if search.strip():
+        mask = (
+            filtered["home_team_canonical"].astype(str).str.contains(search, case=False, na=False) |
+            filtered["away_team_canonical"].astype(str).str.contains(search, case=False, na=False) |
+            filtered["canonical_match_id"].astype(str).str.contains(search, case=False, na=False)
+        )
+        filtered = filtered[mask]
+    display = filtered.copy()
+    display["match_date"] = display["match_date"].dt.strftime("%Y-%m-%d")
+    columns = ["canonical_match_id", "match_date", "season", "home_team_canonical",
+               "away_team_canonical", "reg_home_goals", "reg_away_goals", "stage", "round", "source"]
+    st.dataframe(display[columns], use_container_width=True, hide_index=True)
+    st.download_button("Download filtered CSV", data=filtered.to_csv(index=False).encode("utf-8"),
+                       file_name="ucl_filtered_matches.csv", mime="text/csv")
 
-    descriptions = {
-        "Live Match Center":
-            "Live fixtures and scores integration is pending provider review.",
-        "Team Intelligence":
-            "Team performance and historical comparisons will be developed here.",
-        "Player Analytics":
-            "Player analytics are currently limited to nine StatsBomb UCL finals.",
-        "Weather & Stadium":
-            "Historical weather and stadium coverage-aware analysis.",
-        "Data Explorer":
-            "Explore the canonical historical UCL match dataset."
-    }
+elif page == "Player Analytics":
+    st.title("👤 Player Analytics")
+    st.warning("Coverage limitation: the current StatsBomb audit documents sparse UCL coverage, with one indexed match per listed season in the audited sample. This is not a complete player-performance dataset.")
+    st.info("Player-level charts are withheld until event and lineup files are ingested, linked to canonical matches, and audited. No player statistics are fabricated.")
 
-    st.info(descriptions.get(page, "Module development pending."))
+elif page == "Weather & Stadium":
+    st.title("🌦️ Weather & Stadium Intelligence")
+    st.warning("Weather and stadium analytics are not yet release-ready.")
+    st.info("The current canonical match table contains no verified weather observations or complete stadium coordinates. Historical weather must be joined using verified venue coordinates and kickoff timestamps; missing values will remain missing.")
+    st.markdown("**Current data policy**")
+    st.markdown("- No synthetic weather observations.\n- No inferred stadium capacity or coordinates.\n- Historical weather remains descriptive and is not added to the prediction models without separate leakage-safe validation.")
 
-    if page == "Data Explorer":
-        try:
-            df = load_canonical_data()
-            st.metric("Total Matches", f"{len(df):,}")
-            st.dataframe(df, use_container_width=True)
-        except Exception as e:
-            st.error(f"Could not load dataset: {e}")
+elif page == "Live Match Center":
+    st.title("📡 Live Match Center")
+    st.info("Live fixtures and scores are not connected to a verified provider. This module is intentionally disabled rather than displaying stale or fabricated live data.")
+    st.markdown("The historical prediction models do not consume live scores or live match events.")
+
