@@ -126,12 +126,30 @@ if st.button("Run historical model prediction", type="primary"):
 
         result_model = models["match_result"]
         probabilities = result_model.predict_proba(feature_row)[0]
-        classes = [str(label).strip().upper() for label in result_model.classes_]
+        raw_classes = [str(label).strip().upper() for label in result_model.classes_]
+        class_aliases = {
+            "H": "H",
+            "HOME": "H",
+            "HOME WIN": "H",
+            "D": "D",
+            "DRAW": "D",
+            "A": "A",
+            "AWAY": "A",
+            "AWAY WIN": "A",
+        }
+        try:
+            classes = [class_aliases[label] for label in raw_classes]
+        except KeyError as exc:
+            raise ValueError(
+                "Unrecognized result-model class label: "
+                f"{exc.args[0]}. Expected Home Win, Draw and Away Win."
+            ) from exc
+
         required_classes = {"H", "D", "A"}
         if set(classes) != required_classes or len(classes) != 3:
             raise ValueError(
-                "The saved result model must expose H, D and A classes; "
-                f"received: {classes}"
+                "The saved result model must contain one class each for "
+                f"Home Win, Draw and Away Win; received: {raw_classes}"
             )
 
         # Normalize defensively so the displayed three percentages total 100%.
