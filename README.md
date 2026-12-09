@@ -139,7 +139,9 @@ Raw source snapshots, API caches and some intermediate artifacts are not include
 - [Data acquisition strategy](09_Documentation/DATA_ACQUISITION_STRATEGY_v1.0.md)
 - [Source registry](09_Documentation/source_registry_v2.csv)
 - [Data dictionary](09_Documentation/data_dictionary_v2.csv)
+- [Final research report](08_Research_Report/UCL_MATCH_INTELLIGENCE_2026_FINAL_RESEARCH_REPORT.md)
 - [Final model evaluation and limitations](06_Model_Evaluation/FINAL_MODEL_EVALUATION_AND_LIMITATIONS.md)
+- [Final release audit](09_Documentation/FINAL_RELEASE_AUDIT_2026-12-09.md)
 - [Weather and stadium analysis](08_Research_Report/WEATHER_AND_STADIUM_ANALYSIS_FINAL_REPORT.md)
 - [Data sources and licenses](DATA_SOURCES_AND_LICENSES.md)
 
