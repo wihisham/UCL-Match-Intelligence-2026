@@ -11,9 +11,9 @@ The project contains a 2,122-match canonical dataset, a 48-feature model contrac
 
 A portability defect was corrected in the reusable model registry and loader: artifact filenames are now resolved relative to the dashboard's `models/` directory rather than machine-specific Google Drive paths. The loader validates registered feature counts and feature order where estimator metadata is available.
 
-The prediction feature builder now also rejects a season anchor that belongs to a different UCL season than the selected fixture. The predictor UI labels the anchor generically and explains that it must be the actual first UCL match date for that season.
+The prediction feature builder now rejects a season anchor that belongs to a different UCL season than the selected fixture. The predictor UI labels the anchor generically and explains that it must be the actual first UCL match date for that season.
 
-**This audit does not certify the hosted dashboard as fully released.** Automated tests have been added, but no GitHub Actions run was visible during this audit, and live browser verification remains outstanding.
+**The automated prediction smoke tests passed on GitHub Actions.** Hosted browser QA and Streamlit rebuild confirmation are still outstanding, so this audit does not certify the hosted dashboard as fully production-verified.
 
 ## 2. Repository and artifact checks
 
@@ -26,7 +26,7 @@ The prediction feature builder now also rejects a season anchor that belongs to 
 | Feature schema recorded | PASS | 48 names per model in registry |
 | Registry paths portable | PASS | Relative artifact filenames |
 | Reusable loader resolves local artifacts | PASS IN SOURCE | Relative resolution and schema validation |
-| Prediction feature builder checks season-anchor alignment | PASS IN SOURCE | Same-season guard added |
+| Prediction feature builder checks season-anchor alignment | PASS | Included in successful automated tests |
 | Player sample and coverage caveats documented | PASS | Dashboard README and player audit |
 | Weather coverage and limitations documented | PASS | Weather report and dashboard |
 | Live-data provider not connected | DOCUMENTED | Live Match Center remains disabled |
@@ -42,7 +42,7 @@ The committed final evaluation artifact reports a chronological split of 1,464 t
 | Away goals | Scaled Poisson | MAE 1.0334; R² 0.0960 |
 | Total goals | Dummy Mean | MAE 1.5417; R² -0.0396 |
 
-These are historical evaluation results read from committed artifacts. They are not fresh inference results generated during this audit. Draw recognition is weak and the total-goals estimator is a baseline, not a learned match-specific predictor.
+These are historical evaluation results read from committed artifacts. The smoke tests additionally exercised fresh inference from the saved artifacts, but they do not replace the held-out historical evaluation. Draw recognition is weak and the total-goals estimator is a baseline, not a learned match-specific predictor.
 
 ## 4. Dashboard source review
 
@@ -56,18 +56,18 @@ These are historical evaluation results read from committed artifacts. They are 
 
 The source review is not equivalent to a live browser test of every interactive control, chart, download or responsive layout.
 
-## 5. Automated QA added
+## 5. Automated QA results
 
-The repository now includes `tests/test_dashboard_prediction.py` and the active GitHub Actions workflow `.github/workflows/dashboard-qa.yml`.
+The repository includes `tests/test_dashboard_prediction.py` and the active GitHub Actions workflow `.github/workflows/dashboard-qa.yml`.
 
-The test suite is designed to check:
+The suite checks:
 
 1. All four model artifacts load and expose the expected 48-feature schema.
 2. The feature builder returns one complete, correctly ordered 48-feature row.
 3. The four saved estimators return finite outputs and normalized match-result probabilities.
 4. Same-team fixtures and cross-season anchor mismatches are rejected.
 
-**Execution status:** no GitHub Actions workflow run or commit status check was returned during this audit. The test suite is therefore present but not yet marked PASS. It must be executed successfully before automated QA can be certified.
+<badge>PASS</badge> **GitHub Actions run #5 succeeded** (run ID: `48284385781`). Checkout, Python setup, dependency installation and the prediction QA test step all completed successfully. An earlier run #4 also succeeded.
 
 Local command:
 
@@ -80,17 +80,16 @@ python -m pytest -q tests/test_dashboard_prediction.py
 
 ### Must verify before calling the hosted release complete
 
-1. Obtain a successful run of the Dashboard QA GitHub Actions workflow.
-2. Open the deployed Streamlit URL after the latest commit and confirm the new build completed.
-3. Navigate through every dashboard module.
-4. Run at least one prediction using two distinct teams and a valid fixture date/season anchor.
-5. Confirm the three outcome probabilities are finite and sum to approximately 1.0.
-6. Confirm home-goal and away-goal outputs are finite and non-negative.
-7. Confirm the total-goals output is labelled as a Dummy Mean baseline.
-8. Test the player leaderboard, filters and CSV downloads.
-9. Test Data Explorer filters and CSV export.
-10. Check desktop and narrow/mobile viewport widths.
-11. Confirm Streamlit logs contain no import, missing-file, model deserialization or runtime errors.
+1. Open the deployed Streamlit URL after the latest commit and confirm the new build completed.
+2. Navigate through every dashboard module.
+3. Run at least one prediction in the hosted app using two distinct teams and a valid fixture date/season anchor.
+4. Confirm the three outcome probabilities are finite and sum to approximately 1.0.
+5. Confirm home-goal and away-goal outputs are finite and non-negative.
+6. Confirm the total-goals output is labelled as a Dummy Mean baseline.
+7. Test the player leaderboard, filters and CSV downloads.
+8. Test Data Explorer filters and CSV export.
+9. Check desktop and narrow/mobile viewport widths.
+10. Confirm Streamlit logs contain no import, missing-file, model deserialization or runtime errors.
 
 ### Research limitations that are not deployment bugs
 
@@ -119,11 +118,11 @@ Any future model replacement should require a separate documented evaluation, ar
 **Repository documentation:** ready for review.  
 **Model registry portability:** corrected in source.  
 **Dashboard source review:** completed.  
-**Season-anchor validation:** added in source.  
-**Automated prediction QA:** test suite and workflow added; execution not yet confirmed.  
-**Fresh model inference test:** pending successful test execution.  
+**Season-anchor validation:** passed automated test.  
+**Automated prediction QA:** PASS (GitHub Actions run #5).  
+**Fresh saved-model inference smoke test:** PASS.  
 **Live browser QA:** pending.  
 **Streamlit hosted rebuild confirmation:** pending.  
-**Final production release certification:** pending the checks above.
+**Final production release certification:** pending the hosted checks above.
 
-Do not describe the release as fully production-verified until the automated, runtime and hosted checks are complete.
+Do not describe the hosted release as fully production-verified until the interactive and deployment checks are complete.
