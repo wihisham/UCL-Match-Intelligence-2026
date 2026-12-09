@@ -115,5 +115,7 @@ def test_upcoming_fixture_analysis_displays_historical_evidence_only():
     assert len(app.exception) == 0
     metric_labels = {item.label for item in app.metric}
     assert "Previous UCL meetings" in metric_labels
+    assert "W / D / L" in metric_labels
+    assert any("does not produce a winner call" in item.value for item in app.info)
     assert not metric_labels.intersection({"Home win", "Draw", "Away win"})
     assert not metric_labels.intersection({"Home goals estimate", "Away goals estimate"})
