@@ -1,8 +1,6 @@
 from pathlib import Path
 import sys
 
-import pandas as pd
-
 DASHBOARD_DIR = Path(__file__).resolve().parents[1] / "10_Streamlit_Dashboard"
 sys.path.insert(0, str(DASHBOARD_DIR))
 
@@ -28,36 +26,82 @@ def test_dashboard_modules_render_without_streamlit_exceptions():
         assert len(app.exception) == 0, f"Dashboard module failed to render: {module}"
 
 
-def test_match_explorer_fixture_mode_renders():
+def test_historical_match_predictor_renders_without_upcoming_fixture_mode():
     from streamlit.testing.v1 import AppTest
 
     page = DASHBOARD_DIR / "pages" / "1_Match_Predictor.py"
     app = AppTest.from_file(str(page), default_timeout=30).run()
-    assert len(app.exception) == 0, "Fixture mode failed to render."
-    assert any("2026/27 Season Fixtures" in str(item) for item in app.radio)
-    assert len(app.selectbox) >= 2
-
-
-def test_match_explorer_manual_mode_renders():
-    from streamlit.testing.v1 import AppTest
-
-    page = DASHBOARD_DIR / "pages" / "1_Match_Predictor.py"
-    app = AppTest.from_file(str(page), default_timeout=30).run()
-    app.radio[0].set_value("Manual Input")
-    app.run()
-    assert len(app.exception) == 0, "Manual input mode failed to render."
+    assert len(app.exception) == 0
     labels = [str(item.label) for item in app.selectbox]
-    assert "Season" in labels
+    assert "Historical season" in labels
     assert "Home team" in labels
     assert "Away team" in labels
-    assert any("Match date" in str(item.label) for item in app.date_input)
+    assert any("Historical match date" in str(item.label) for item in app.date_input)
+    assert any("Run historical model prediction" in str(item.label) for item in app.button)
+    assert not any("2026/27 Season Fixtures" in str(item) for item in app.radio)
 
 
-def test_fixture_snapshot_has_unique_ids_and_valid_team_pairs():
-    fixture_file = DASHBOARD_DIR / "data" / "ucl_2026_27_league_phase_fixtures.csv"
-    fixtures = pd.read_csv(fixture_file)
-    assert fixtures["fixture_id"].is_unique
-    assert fixtures["home_team"].notna().all()
-    assert fixtures["away_team"].notna().all()
-    assert (fixtures["home_team"] != fixtures["away_team"]).all()
-    assert pd.to_datetime(fixtures["match_date"], errors="coerce").notna().all()
+def test_feature_builder_excludes_selected_and_later_matches():
+    import pandas as pd
+    from utils.feature_builder import build_fixture_features
+
+    data = pd.DataFrame([
+        {
+            "canonical_match_id": "a", "match_date": "2024-09-10",
+            "home_team_id": "team_a", "away_team_id": "team_b",
+            "reg_home_goals": 2, "reg_away_goals": 0,
+        },
+        {
+            "canonical_match_id": "b", "match_date": "2024-10-01",
+            "home_team_id": "team_a", "away_team_id": "team_c",
+            "reg_home_goals": 5, "reg_away_goals": 0,
+        },
+    ])
+    features = build_fixture_features(
+        canonical=data,
+        home_team_id="team_a",
+        away_team_id="team_b",
+        kickoff_date="2024-10-01",
+        season_start_date="2024-09-10",
+        feature_names=[
+            "season_numeric", "season_elapsed_days",
+            "format_covid_affected", "format_new_league_phase",
+            "home_team_matches", "home_team_last5_matches",
+            "home_team_last5_points", "home_team_last5_wins",
+            "home_team_last5_draws", "home_team_last5_losses",
+            "home_team_last5_goals_for", "home_team_last5_goals_against",
+            "home_team_last5_goal_difference",
+            "home_team_cumulative_points",
+            "home_team_cumulative_goal_difference",
+            "home_team_home_venue_matches",
+            "home_team_home_venue_last5_matches",
+            "home_team_home_venue_last5_points",
+            "home_team_home_venue_last5_wins",
+            "home_team_home_venue_last5_draws",
+            "home_team_home_venue_last5_losses",
+            "home_team_home_venue_last5_goals_for",
+            "home_team_home_venue_last5_goals_against",
+            "home_team_home_venue_last5_goal_difference",
+            "home_team_home_venue_cumulative_points",
+            "home_team_home_venue_cumulative_goal_difference",
+            "away_team_matches", "away_team_last5_matches",
+            "away_team_last5_points", "away_team_last5_wins",
+            "away_team_last5_draws", "away_team_last5_losses",
+            "away_team_last5_goals_for", "away_team_last5_goals_against",
+            "away_team_last5_goal_difference",
+            "away_team_cumulative_points",
+            "away_team_cumulative_goal_difference",
+            "away_team_away_venue_matches",
+            "away_team_away_venue_last5_matches",
+            "away_team_away_venue_last5_points",
+            "away_team_away_venue_last5_wins",
+            "away_team_away_venue_last5_draws",
+            "away_team_away_venue_last5_losses",
+            "away_team_away_venue_last5_goals_for",
+            "away_team_away_venue_last5_goals_against",
+            "away_team_away_venue_last5_goal_difference",
+            "away_team_away_venue_cumulative_points",
+            "away_team_away_venue_cumulative_goal_difference",
+        ],
+    )
+    assert features.loc[0, "home_team_matches"] == 1
