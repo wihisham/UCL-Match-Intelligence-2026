@@ -246,7 +246,7 @@ The Streamlit dashboard includes:
 - Data Explorer with filters and CSV export;
 - Live Match Center, intentionally disabled until a verified provider and permitted data access are established.
 
-The Match Predictor is deliberately restricted to completed historical dates. It does not load upcoming fixtures or present live forecasts. It constructs a 48-feature row from canonical records dated strictly before the selected date, then loads the saved Logistic Regression and Poisson artifacts without retraining. The interface displays the three historical class probabilities and home/away goal estimates. The total-goals estimator is a Dummy Mean baseline and is not treated as a fixture-specific learned model.
+The Match Predictor is deliberately restricted to completed historical dates. It does not load upcoming fixtures or present live forecasts. It constructs a 48-feature row from canonical records dated strictly before the selected date, then loads the saved Logistic Regression and Poisson artifacts without retraining. The interface displays the three historical class probabilities, home/away goal estimates and the total-goals Dummy Mean benchmark. The baseline is explicitly labelled as a constant reference value, not a fixture-specific learned estimate.
 
 The final release pass corrected machine-specific Google Drive paths in the reusable model registry and hardened the model loader to resolve artifacts relative to the dashboard's local `models` directory. It also validates registered feature counts and feature order when estimator metadata is available. The saved model artifacts were not retrained or replaced during this documentation and dashboard polish pass.
 
