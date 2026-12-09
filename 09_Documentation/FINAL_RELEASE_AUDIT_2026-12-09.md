@@ -4,7 +4,7 @@
 **Repository:** `wihisham/UCL-Match-Intelligence-2026`  
 **Branch:** `main`  
 **Release scope:** historical analytics, research artifacts, dashboard, tests and documentation  
-**Status:** Release candidate; automated QA and hosted deployment verification are separate gates.
+**Status:** Repository QA passed on the final application/test commit; hosted deployment verification remains a separate gate.
 
 ## 1. Project summary
 
@@ -57,9 +57,7 @@ The upcoming-fixture page's evidence cutoff is strict: `match_date < fixture_dat
 Workflow: `.github/workflows/dashboard-qa.yml`  
 Test file: `tests/test_dashboard_prediction.py`
 
-The latest previously verified successful run was [Dashboard QA run #30](https://github.com/wihisham/UCL-Match-Intelligence-2026/actions/runs/48297597681), testing commit `61d07c8353633f35f6598aac263dd3347a5beb9f`. That run predates the latest documentation changes and the final test cleanup; it is not represented as a test of the current HEAD.
-
-A fresh QA run is required after the final test/documentation commits. The workflow runs on dashboard/test/workflow changes and can be inspected from the repository Actions tab.
+The final application/test commit `3776d2cdf4512fa1867f131e428fe0911908fb30` was tested by [Dashboard QA run #32](https://github.com/wihisham/UCL-Match-Intelligence-2026/actions/runs/48299020041). **Result: PASS — 4 tests passed in 2.35 seconds on Python 3.12.** The workflow runs on dashboard/test/workflow changes and can be inspected from the repository Actions tab.
 
 Run locally from the repository root:
 
@@ -101,8 +99,8 @@ A passing GitHub Actions workflow does not prove that Streamlit Community Cloud 
 | README scope and wording | Corrected |
 | Dashboard README | Aligned with current interface |
 | Main research report | Version 1.3; aligned with current interface |
-| Automated QA on current HEAD | Pending fresh run |
+| Automated QA on final application/test commit | PASS — 4 tests; run #32 |
 | Hosted Streamlit browser verification | Pending external browser check |
 | Local PDF pack v1.2 | Hold; weather figures need verification and regeneration |
 
-**Release recommendation:** Treat the GitHub repository as a release candidate until the fresh CI run passes and the hosted Streamlit app is checked. Do not distribute the old PDF pack as final. No additional dashboard features are required for this release; preserve the current historical-only scope and address only verified defects.
+**Release recommendation:** The repository code and automated tests have passed the final CI gate. The project remains a release candidate for public-facing distribution until the hosted Streamlit app is checked in a real browser. Do not distribute the old PDF pack as final. No additional dashboard features are required for this release; preserve the current historical-only scope and address only verified defects.
