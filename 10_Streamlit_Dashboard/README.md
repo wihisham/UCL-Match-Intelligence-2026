@@ -14,7 +14,7 @@ streamlit run 10_Streamlit_Dashboard/app.py
 ## Modules
 
 - **Overview:** historical dataset summary and recent results.
-- **Match Explorer:** select a preloaded 2026/27 fixture or enter a season, teams and date manually; inspect historical team form and head-to-head records.
+- **Match Predictor:** manually select a historical season, teams and past match date; run saved ML models and compare with the recorded result.
 - **Team Intelligence:** historical W/D/L, points, goals for/against, season breakdown, recent form and head-to-head.
 - **Data Explorer:** filters canonical match records and exports filtered rows as CSV.
 - **Player Analytics:** event-derived metrics from 334 player-match records and 34,825 events across nine UCL finals (2010–2019). This is not full-season player coverage; shootout shots/goals are excluded.
@@ -48,9 +48,9 @@ The four model artifacts are stored in `models/`. The registry uses artifact fil
 The repository includes Streamlit UI smoke tests for:
 
 - Rendering the main dashboard modules with Streamlit AppTest.
-- Rendering the preloaded-fixture selection mode.
-- Rendering the manual season/team/date input mode.
-- Checking fixture IDs, team pairs and date fields for basic structural validity.
+- Rendering the historical manual-input prediction interface.
+- Checking that 2026/27 preloaded fixture mode is absent.
+- Checking that historical feature construction excludes the selected match and later results.
 
 Run from the repository root:
 
@@ -96,16 +96,10 @@ A GitHub push may trigger a cloud rebuild, but successful deployment must be con
 Player-event analysis is based on StatsBomb Open Data. Public research outputs must credit StatsBomb and follow its current logo/attribution requirements. See the root `DATA_SOURCES_AND_LICENSES.md`.
 
 
-## 2026/27 season fixtures and manual match explorer
+## Historical match prediction and backtesting
 
-The Match Predictor now includes a preloaded fixture snapshot for all 144 2026/27 league-phase matches (36 teams, eight matchdays): 99 completed results and 45 fixtures still marked scheduled in the 9 December 2026 snapshot.
-
-- **2026/27 Season Fixtures:** choose a matchday and select a preloaded fixture without typing team names or a date.
-- **Manual Input:** choose a season, home team, away team and match date.
-- Both modes display historical team records, recent UCL matches and head-to-head history before the selected date.
-- The explorer does not generate upcoming-match outcome predictions or wagering probabilities.
-- Fixture metadata is a repository snapshot, not a live feed. Independently verify every fixture and result against UEFA before treating it as authoritative.
-- 2026/27 results from the fixture CSV are deliberately not merged into canonical historical statistics until independently verified.
-- Only league-phase fixture metadata is included; knockout pairings depend on later standings and draws.
-
-Fixture source: UEFA's official 2026/27 league-phase fixtures and results page.
+- The Match Predictor accepts manual historical season, home team, away team and match-date selections.
+- Saved research models generate historical test outputs from features strictly prior to the selected date.
+- When an exact completed match exists in the canonical dataset, the interface compares the model's outcome with the recorded result.
+- The 2026/27 preloaded fixture snapshot has been removed from the dashboard and is not used by the predictor.
+- Upcoming-match forecasts are not provided by this historical research interface.
