@@ -3,123 +3,106 @@
 **Audit date:** 9 December 2026  
 **Repository:** `wihisham/UCL-Match-Intelligence-2026`  
 **Branch:** `main`  
-**Latest release commit:** `0a454075468aa005b3a450bf28122b9b0ecb6364`  
-**Dashboard source commit:** `e65d5e8ad99ff8e8ea7403f8fd8e52c16497c14a`  
-**Scope:** canonical data package, model registry and artifacts, dashboard source, historical predictor, automated tests, README and research documentation.
+**Release scope:** historical analytics, research artifacts, dashboard, tests and documentation  
+**Status:** Release candidate; automated QA and hosted deployment verification are separate gates.
 
-## 1. Release summary
+## 1. Project summary
 
-The repository contains a curated canonical dataset of 2,122 UCL matches across 16 completed seasons (2010/11–2025/26), a 48-feature model contract, four serialized estimator artifacts, chronological evaluation outputs, supplementary player-event and weather/stadium research subsets, and a multi-module Streamlit dashboard.
+The repository contains a curated canonical dataset of 2,122 UEFA Champions League matches across 16 completed seasons (2010/11–2025/26), a 48-feature model dataset, four serialized research estimators, chronological evaluation outputs, supplementary player-event and weather/stadium subsets, a Streamlit dashboard and research documentation.
 
-The Match Predictor has been returned to a **historical-only workflow**. It does not use a 2026/27 upcoming-fixture feed. Users select a completed season, two teams and a past date. The feature builder excludes matches on the selected date and all later matches. The saved Logistic Regression and Poisson artifacts are loaded without retraining.
+The current dashboard's **Upcoming Fixture Intelligence** page accepts a manually selected future fixture date and two teams. It compares each team's historical UCL record, W/D/L counts, recent five-match UCL form, role-specific venue record and prior head-to-head meetings. It uses only canonical matches dated before the selected fixture date. It does not provide a predicted winner, upcoming-match W/D/L probabilities or score forecasts. No live fixture feed is connected.
 
-## 2. Repository and artifact checks
+## 2. Verified project scope and coverage
 
-| Check | Result | Evidence |
-|---|---|---|
-| Canonical historical dataset present | PASS | Dashboard data package and project documentation |
-| Model-ready dataset and feature schema documented | PASS | Model and feature-engineering artifacts |
-| Four saved estimator artifacts registered | PASS | `10_Streamlit_Dashboard/models/model_registry.json` |
-| 48 feature names recorded per model | PASS | Model registry |
-| Model paths portable | PASS | Registry stores artifact filenames; loader resolves within local models directory |
-| Model feature count/order validation | PASS IN SOURCE | `utils/model_loader.py` |
-| Strict pre-date feature cutoff | PASS IN SOURCE | `utils/feature_builder.py` |
-| Same-team and season-anchor validation | PASS | Automated test suite |
-| Player coverage limitations disclosed | PASS | Player dashboard and ingestion audit |
-| Weather coverage and limitations disclosed | PASS | Weather dashboard and report |
-| Live-score integration | DISABLED / DOCUMENTED | No verified live provider connected |
-| Upcoming fixture prediction feed | NOT INCLUDED | Current predictor is manual historical mode |
+| Item | Recorded coverage |
+|---|---:|
+| Canonical UCL matches | 2,122 |
+| Completed seasons | 2010/11–2025/26 |
+| Model predictors | 48 |
+| Chronological test matches | 383 |
+| StatsBomb UCL finals | 9 (2010–2019) |
+| Parsed StatsBomb events | 34,825 |
+| StatsBomb player-match records | 334 |
+| Weather-enriched matches | 428 |
+| Weather-linked stadiums | 49 |
+| Weather coverage | 12 seasons (2010/11–2021/22) |
+
+The player-event and weather subsets are not full-coverage datasets. Their scope must remain explicit in public outputs.
 
 ## 3. Model evaluation snapshot
 
-The frozen chronological partition contains 1,464 training matches, 275 validation matches and 383 test matches.
-
-| Task | Model | Test result |
+| Task | Estimator | Chronological test result |
 |---|---|---:|
-| Match result | Logistic Regression C=10 | Accuracy 0.5457; Macro F1 0.4138 |
-| Home goals | Scaled Poisson | MAE 1.2105; R² 0.0478 |
-| Away goals | Scaled Poisson | MAE 1.0334; R² 0.0960 |
-| Total goals | Dummy Mean | MAE 1.5417; R² -0.0396 |
+| Regulation-time match result | Logistic Regression (C=10) | Accuracy 0.5457; macro F1 0.4138; log loss 0.9839 |
+| Home goals | Scaled Poisson Regression | MAE 1.2105; RMSE 1.5502; R² 0.0478 |
+| Away goals | Scaled Poisson Regression | MAE 1.0334; RMSE 1.3253; R² 0.0960 |
+| Total goals | Dummy Mean baseline | MAE 1.5417; RMSE 2.0004; R² -0.0396 |
 
-Draw recognition is weak (draw F1 0.07). The total-goals estimator is a constant mean baseline, not a fixture-specific learned model. The probabilities shown in the historical interface are raw model probabilities and have not been demonstrated to be calibrated.
+Draw F1 is 0.07 (3 of 61 test draws correctly classified). The test period is heavily concentrated in the 2024/25 and 2025/26 league-phase format. Probability calibration has not been established. The total-goals estimator is a constant baseline, not a fixture-specific learned model. These are retrospective research results, not guarantees of future performance.
 
 ## 4. Dashboard source review
 
-- **Overview:** loads canonical historical match data and reports aggregate coverage.
-- **Match Predictor:** supports past-date feature generation and saved-model inference; it shows Home Win / Draw / Away Win probabilities, home/away goal estimates and a clearly labelled constant total-goals baseline.
-- **Team Intelligence:** reports historical W/D/L, points, goals and head-to-head summaries using regulation-time scores.
-- **Player Analytics:** exposes event-derived data from nine StatsBomb finals and explicitly warns about sample limitations.
-- **Weather & Stadium:** reports the 428-match, 49-stadium ERA5 subset as descriptive research, not a predictive feature source.
-- **Data Explorer:** supports filtering and CSV export.
-- **Live Match Center:** intentionally disabled until a verified provider and permitted data access are available.
+- **Overview:** historical dataset and competition summaries.
+- **Upcoming Fixture Intelligence:** manual future fixture input with historical team and head-to-head evidence only.
+- **Team Intelligence:** historical W/D/L, points, goals, form and head-to-head.
+- **Player Analytics:** event-derived data from nine UCL finals only.
+- **Weather & Stadium:** descriptive ERA5 subset; not used in the pre-match feature set.
+- **Data Explorer:** historical record filters and CSV export.
+- **Live Match Center:** intentionally disabled; no verified live provider is connected.
 
-The UI and source review do not certify every interaction in a hosted browser. The hosted app should be checked after the latest source commit is deployed.
+The upcoming-fixture page's evidence cutoff is strict: `match_date < fixture_date`. The page displays historical W/D/L counts, not percentages or model probabilities. Its limitations include the absence of domestic form, injuries, confirmed lineups, transfers, tactical changes and live match context.
 
-## 5. Automated QA
+## 5. Automated quality assurance
 
 Workflow: `.github/workflows/dashboard-qa.yml`  
-Test file: `tests/test_dashboard_prediction.py`  
-Latest verified run: [Dashboard QA run #26](https://github.com/wihisham/UCL-Match-Intelligence-2026/actions/runs/48289748231)  
-Commit tested: `0a454075468aa005b3a450bf28122b9b0ecb6364`
+Test file: `tests/test_dashboard_prediction.py`
 
-**PASS — 4 tests passed in 3.69 seconds on Python 3.12.**
+The latest previously verified successful run was [Dashboard QA run #30](https://github.com/wihisham/UCL-Match-Intelligence-2026/actions/runs/48297597681), testing commit `61d07c8353633f35f6598aac263dd3347a5beb9f`. That run predates the latest documentation changes and the final test cleanup; it is not represented as a test of the current HEAD.
 
-The current test suite checks:
+A fresh QA run is required after the final test/documentation commits. The workflow runs on dashboard/test/workflow changes and can be inspected from the repository Actions tab.
 
-1. Rendering the six non-predictor dashboard modules without Streamlit exceptions.
-2. Rendering the historical Match Predictor and checking its historical-only controls.
-3. Strict exclusion of selected-date and later matches in the feature builder.
-4. Running the historical predictor and checking that the three outcome percentages are finite, within range and sum to approximately 100%; home/away goal estimates and the total-goals baseline are present and non-negative.
-
-The automated test command is:
+Run locally from the repository root:
 
 ```bash
 python -m pip install -r 10_Streamlit_Dashboard/requirements.txt pytest
 python -m pytest -q tests/test_dashboard_prediction.py
 ```
 
-## 6. Research limitations
+## 6. Data, figures and licensing cautions
 
-- Draw prediction remains weak.
-- The test set is concentrated in the 2024/25 and 2025/26 league-phase format.
-- Domestic form, lineups, injuries, transfers and live events are not included.
-- Player metrics cover nine finals only.
-- Weather enrichment covers 428 matches and is not consistently pre-kickoff.
-- Stadium capacity metadata is incomplete.
-- Probability calibration has not been established.
-- Live data is not connected.
-- Third-party source rights and attribution requirements differ; consult the licensing register.
+- Weather enrichment is descriptive: the nearest hourly ERA5 observation is within 30 minutes of kickoff but is not consistently before kickoff.
+- Do not imply that weather values are stadium sensor readings or causal effects.
+- Player event coverage is limited to nine finals.
+- Check `DATA_SOURCES_AND_LICENSES.md` before redistributing source or derived data.
+- The previously generated local PDF pack v1.2 is **not approved as a final public release**. Its weather temperature-category summary/visuals include values that have not been independently verified against the committed source tables. Regenerate the affected weather PDF from verified data before distributing that pack. The repository Markdown research report is the maintained report source.
 
-These are research limitations, not defects that should be hidden by the dashboard.
+## 7. Hosted deployment verification
 
-## 7. Remaining hosted-release checks
+Configured Streamlit app:  
+https://ucl-match-intelligence-2026-hsz3vpyadkg8x67zdzr26f.streamlit.app/
 
-The latest GitHub Actions run confirms the automated test suite, but the following checks require the hosted Streamlit service and a real browser session:
+A passing GitHub Actions workflow does not prove that Streamlit Community Cloud has rebuilt successfully or that every hosted interaction works. The following require a real hosted browser session:
 
-1. Confirm the hosted app has rebuilt from the latest commit.
-2. Open every dashboard module and inspect the rendered page.
-3. Run a historical test using two different teams and a valid past date.
-4. Confirm the three displayed class probabilities total approximately 100%.
-5. Confirm home-goal and away-goal estimates are finite and non-negative.
-6. Confirm the total-goals output is identified as a baseline, not a learned score forecast.
-7. Test player filters, leaderboard and CSV downloads.
-8. Test Data Explorer filters and CSV export.
-9. Inspect desktop and narrow viewport layouts.
-10. Review hosted logs for import, file, deserialization or runtime errors.
+1. Confirm the deployed commit is current and the app opens without runtime errors.
+2. Open each enabled dashboard module.
+3. Analyse a fixture using two teams and a future date; confirm only historical evidence and W/D/L counts appear.
+4. Confirm no winner, outcome probability or score forecast is displayed.
+5. Test player filters, Data Explorer filters and CSV downloads.
+6. Inspect desktop and narrow viewport layouts.
+7. Review hosted logs for import, file, deserialization or runtime errors.
 
-## 8. Final status
+## 8. Release decision
 
-| Area | Status |
+| Gate | Current status |
 |---|---|
-| Repository documentation | Updated for historical-only scope |
-| Model registry portability | PASS |
-| Saved model artifacts | Registered and loadable in CI |
-| Historical feature cutoff | PASS |
-| Historical predictor AppTest | PASS |
-| Dashboard module AppTest | PASS |
-| Latest GitHub Actions QA | PASS — 4 tests (run #26) |
-| Hosted Streamlit rebuild | Pending external confirmation |
-| Hosted browser QA | Pending external confirmation |
-| Full production certification | Not claimed |
+| Canonical dataset and coverage documentation | Documented |
+| Model metrics and limitations | Documented |
+| Upcoming Fixture Intelligence source review | Reviewed |
+| README scope and wording | Corrected |
+| Dashboard README | Aligned with current interface |
+| Main research report | Version 1.3; aligned with current interface |
+| Automated QA on current HEAD | Pending fresh run |
+| Hosted Streamlit browser verification | Pending external browser check |
+| Local PDF pack v1.2 | Hold; weather figures need verification and regeneration |
 
-A passing CI run is evidence of automated source-level and simulated-UI checks. It is not evidence that the hosted application has rebuilt or that every browser interaction has been manually verified.
+**Release recommendation:** Treat the GitHub repository as a release candidate until the fresh CI run passes and the hosted Streamlit app is checked. Do not distribute the old PDF pack as final. No additional dashboard features are required for this release; preserve the current historical-only scope and address only verified defects.
