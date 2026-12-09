@@ -45,21 +45,23 @@ The four model artifacts are stored in `models/`. The registry uses artifact fil
 
 ## Automated QA
 
-The repository includes prediction smoke tests for:
+The repository includes prediction and Streamlit UI smoke tests for:
 
 - Loading all four registered model artifacts and checking the 48-feature schema.
 - Building a pre-match feature row and checking output shape, order and missing values.
 - Running all four saved estimators and validating finite outputs and normalized result probabilities.
 - Rejecting same-team fixtures and season-anchor mismatches.
+- Rendering the main dashboard modules with Streamlit AppTest.
+- Rendering the Match Predictor page and executing its prediction button path with Streamlit AppTest.
 
 Run from the repository root:
 
 ```bash
-python -m pip install pytest
+python -m pip install -r 10_Streamlit_Dashboard/requirements.txt pytest
 python -m pytest -q tests/test_dashboard_prediction.py
 ```
 
-GitHub Actions workflow: `.github/workflows/dashboard-qa.yml`. A workflow file being present does not itself prove that a run passed; check the Actions run status before release certification.
+GitHub Actions workflow: `.github/workflows/dashboard-qa.yml`. A passing automated run is useful evidence, but it does not replace a live browser test of the hosted app.
 
 ## Data coverage
 
