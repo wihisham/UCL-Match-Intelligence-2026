@@ -3,27 +3,30 @@
 **Audit date:** 9 December 2026  
 **Repository:** `wihisham/UCL-Match-Intelligence-2026`  
 **Audited branch:** `main`  
-**Scope:** repository source, saved model registry, dashboard package, research artifacts and release-readiness evidence.
+**Scope:** repository source, saved model registry, dashboard package, prediction test harness and release-readiness evidence.
 
 ## 1. Release summary
 
-The project has a coherent research repository, a 2,122-match canonical dataset, 48-feature model contract, four packaged estimator artifacts, historical evaluation outputs and a Streamlit dashboard. The final documentation pass adds an integrated research report and updates project entry-point documentation.
+The project contains a 2,122-match canonical dataset, a 48-feature model contract, four packaged estimator artifacts, chronological evaluation outputs and a Streamlit dashboard. The integrated research report and project documentation are committed.
 
-A portability defect was identified in the reusable dashboard model registry: it contained absolute Google Drive paths that are not valid in a normal Streamlit deployment. The registry now stores artifact filenames, and the reusable model loader resolves them relative to the dashboard's `models/` directory. The loader also checks registered feature counts and feature order where estimator metadata is available.
+A portability defect was corrected in the reusable model registry and loader: artifact filenames are now resolved relative to the dashboard's `models/` directory rather than machine-specific Google Drive paths. The loader validates registered feature counts and feature order where estimator metadata is available.
 
-**This audit does not certify the hosted dashboard as fully released.** The live service must complete a fresh rebuild and interactive smoke test.
+The prediction feature builder now also rejects a season anchor that belongs to a different UCL season than the selected fixture. The predictor UI labels the anchor generically and explains that it must be the actual first UCL match date for that season.
+
+**This audit does not certify the hosted dashboard as fully released.** Automated tests have been added, but no GitHub Actions run was visible during this audit, and live browser verification remains outstanding.
 
 ## 2. Repository and artifact checks
 
 | Check | Result | Evidence |
 |---|---|---|
 | Canonical historical data present | PASS | Dashboard data directory contains canonical CSV |
-| Model-ready dataset present | PASS | Dashboard data directory contains 2,122-row model dataset |
+| Model-ready dataset present | PASS | Dashboard data directory contains model dataset |
 | Four saved model files present | PASS | Dashboard models directory listing |
 | Model registry has four model entries | PASS | Registry source inspection |
 | Feature schema recorded | PASS | 48 names per model in registry |
-| Registry paths portable | FIXED | Absolute Drive paths replaced with artifact filenames |
-| Reusable loader resolves local artifacts | FIXED IN SOURCE | Relative resolution and validation added |
+| Registry paths portable | PASS | Relative artifact filenames |
+| Reusable loader resolves local artifacts | PASS IN SOURCE | Relative resolution and schema validation |
+| Prediction feature builder checks season-anchor alignment | PASS IN SOURCE | Same-season guard added |
 | Player sample and coverage caveats documented | PASS | Dashboard README and player audit |
 | Weather coverage and limitations documented | PASS | Weather report and dashboard |
 | Live-data provider not connected | DOCUMENTED | Live Match Center remains disabled |
@@ -51,22 +54,43 @@ These are historical evaluation results read from committed artifacts. They are 
 - Weather & Stadium explicitly describes ERA5 as descriptive reanalysis.
 - Live Match Center is intentionally disabled pending a verified provider and permitted access.
 
-The source review found no basis to claim that every interactive control, mobile layout, chart or download has passed a live browser test.
+The source review is not equivalent to a live browser test of every interactive control, chart, download or responsive layout.
 
-## 5. Known limitations and release blockers
+## 5. Automated QA added
+
+The repository now includes `tests/test_dashboard_prediction.py` and the active GitHub Actions workflow `.github/workflows/dashboard-qa.yml`.
+
+The test suite is designed to check:
+
+1. All four model artifacts load and expose the expected 48-feature schema.
+2. The feature builder returns one complete, correctly ordered 48-feature row.
+3. The four saved estimators return finite outputs and normalized match-result probabilities.
+4. Same-team fixtures and cross-season anchor mismatches are rejected.
+
+**Execution status:** no GitHub Actions workflow run or commit status check was returned during this audit. The test suite is therefore present but not yet marked PASS. It must be executed successfully before automated QA can be certified.
+
+Local command:
+
+```bash
+python -m pip install -r 10_Streamlit_Dashboard/requirements.txt pytest
+python -m pytest -q tests/test_dashboard_prediction.py
+```
+
+## 6. Remaining release blockers
 
 ### Must verify before calling the hosted release complete
 
-1. Open the deployed Streamlit URL after the latest GitHub commit and confirm the new build completed.
-2. Navigate through every dashboard module.
-3. Run at least one prediction using two distinct teams and a valid fixture date/season anchor.
-4. Confirm the three outcome probabilities are finite and sum to approximately 1.0.
-5. Confirm home-goal and away-goal outputs are finite and non-negative.
-6. Confirm the total-goals output is labelled as a Dummy Mean baseline.
-7. Test the player leaderboard, filters and CSV downloads.
-8. Test Data Explorer filters and CSV export.
-9. Check the application at desktop and narrow/mobile viewport widths.
-10. Confirm Streamlit logs contain no import, missing-file, model deserialization or runtime errors.
+1. Obtain a successful run of the Dashboard QA GitHub Actions workflow.
+2. Open the deployed Streamlit URL after the latest commit and confirm the new build completed.
+3. Navigate through every dashboard module.
+4. Run at least one prediction using two distinct teams and a valid fixture date/season anchor.
+5. Confirm the three outcome probabilities are finite and sum to approximately 1.0.
+6. Confirm home-goal and away-goal outputs are finite and non-negative.
+7. Confirm the total-goals output is labelled as a Dummy Mean baseline.
+8. Test the player leaderboard, filters and CSV downloads.
+9. Test Data Explorer filters and CSV export.
+10. Check desktop and narrow/mobile viewport widths.
+11. Confirm Streamlit logs contain no import, missing-file, model deserialization or runtime errors.
 
 ### Research limitations that are not deployment bugs
 
@@ -79,9 +103,9 @@ The source review found no basis to claim that every interactive control, mobile
 - Model probabilities have not been established as calibrated.
 - Live data is not connected.
 
-## 6. Model artifact protection
+## 7. Model artifact protection
 
-No model was retrained or replaced during this final documentation and portability pass. The dashboard model filenames remain:
+No model was retrained or replaced during this QA pass. The dashboard model filenames remain:
 
 - `match_result_logistic_regression_c10.joblib`
 - `home_goals_poisson_regression.joblib`
@@ -90,14 +114,16 @@ No model was retrained or replaced during this final documentation and portabili
 
 Any future model replacement should require a separate documented evaluation, artifact hash, metadata update and release decision.
 
-## 7. Final status
+## 8. Final status
 
 **Repository documentation:** ready for review.  
 **Model registry portability:** corrected in source.  
 **Dashboard source review:** completed.  
-**Fresh model inference test:** pending runtime execution.  
+**Season-anchor validation:** added in source.  
+**Automated prediction QA:** test suite and workflow added; execution not yet confirmed.  
+**Fresh model inference test:** pending successful test execution.  
 **Live browser QA:** pending.  
 **Streamlit hosted rebuild confirmation:** pending.  
 **Final production release certification:** pending the checks above.
 
-Do not describe the release as fully production-verified until the runtime and hosted checks are complete.
+Do not describe the release as fully production-verified until the automated, runtime and hosted checks are complete.
